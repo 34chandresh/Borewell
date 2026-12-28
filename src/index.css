@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #050810;
+    color: #f4f4f5;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #050810;
+  }
+}
+
+/* Subtle engineering grid background utility */
+.bg-engineering-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #07090d;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
+}
+
+/* Smooth GPU-accelerated rotating conic border trace for service cards */
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-trace-spin {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.service-border-trace {
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0deg,
+    transparent 230deg,
+    rgba(255, 255, 255, 0.92) 295deg,
+    rgba(56, 189, 248, 0.8) 340deg,
+    transparent 360deg
+  );
+  animation: border-trace-spin 4s linear infinite;
+}
+
+@keyframes liquid-drift {
+  0%,
+  100% {
+    background-position: 0% 30%, 100% 70%, 50% 50%;
+  }
+  50% {
+    background-position: 100% 60%, 10% 25%, 50% 50%;
+  }
+}
+
+.liquid-fallback-bg {
+  background-color: #050810;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(14, 165, 233, 0.16), transparent 48%),
+    radial-gradient(circle at 75% 70%, rgba(56, 189, 248, 0.12), transparent 52%),
+    linear-gradient(160deg, #050810 0%, #081325 50%, #04070d 100%);
+  background-size: 140% 140%, 140% 140%, 100% 100%;
+  animation: liquid-drift 16s ease-in-out infinite;
+}
