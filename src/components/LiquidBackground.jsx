@@ -186,13 +186,18 @@ export default function LiquidBackground() {
     let scrollSmooth = 0
     let rafId = 0
     let contextLost = false
+    let isMobile = (window.innerWidth || 1280) < 768
+    let lastDrawAt = 0
     const startMs = performance.now()
 
     const updateSize = () => {
-      // Soft half-res backing buffer keeps domain-warped shader crisp and locked at 60 FPS
-      const scale = Math.min(1, Math.max(0.5, (window.devicePixelRatio || 1) * 0.55))
-      const w = Math.max(320, Math.round(window.innerWidth * scale))
-      const h = Math.max(240, Math.round(window.innerHeight * scale))
+      isMobile = (window.innerWidth || 1280) < 768
+      // Lower backing buffer on mobile GPUs keeps domain-warped shader crisp and stutter-free
+      const scale = isMobile
+        ? 0.35
+        : Math.min(1, Math.max(0.5, (window.devicePixelRatio || 1) * 0.55))
+      const w = Math.max(220, Math.round(window.innerWidth * scale))
+      const h = Math.max(180, Math.round(window.innerHeight * scale))
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w
         canvas.height = h
@@ -227,6 +232,9 @@ export default function LiquidBackground() {
     const renderLoop = (now) => {
       rafId = requestAnimationFrame(renderLoop)
       if (document.hidden || contextLost) return
+      // Cap mobile WebGL redraw to ~30fps so touch scrolling stays silky smooth
+      if (isMobile && now - lastDrawAt < 32) return
+      lastDrawAt = now
 
       pointerSmooth.x += (pointerTarget.x - pointerSmooth.x) * 0.06
       pointerSmooth.y += (pointerTarget.y - pointerSmooth.y) * 0.06

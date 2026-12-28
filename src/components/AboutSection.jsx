@@ -161,8 +161,14 @@ export default function AboutSection() {
     >
       <div className="lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:items-center lg:pt-20 lg:pb-10">
         {/* Subtle Ambient Glows */}
-        <div className="pointer-events-none absolute -top-24 left-[-6%] h-96 w-96 rounded-full bg-white/[0.04] blur-[130px]" />
-        <div className="pointer-events-none absolute right-[-6%] bottom-[-10%] h-96 w-96 rounded-full bg-sky-500/[0.06] blur-[130px]" />
+        <div
+          className="pointer-events-none absolute -top-24 left-[-6%] h-96 w-96 rounded-full"
+          style={{ background: 'radial-gradient(closest-side, rgba(255,255,255,0.05), transparent)' }}
+        />
+        <div
+          className="pointer-events-none absolute right-[-6%] bottom-[-10%] h-96 w-96 rounded-full"
+          style={{ background: 'radial-gradient(closest-side, rgba(14,165,233,0.07), transparent)' }}
+        />
 
         <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 md:px-8 lg:px-10">
           <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-14">

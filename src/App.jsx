@@ -16,8 +16,8 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-[#050810] text-zinc-100">
         <LiquidBackground />
+        <Navbar />
         <div className="relative z-10">
-          <Navbar />
           <main>
             <HeroSection />
             <AboutSection />

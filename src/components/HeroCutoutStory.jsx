@@ -3,16 +3,23 @@ import { useEffect, useRef, useState } from 'react'
 // 472-frame (1920x1080) WebP sequence stored in /public/images/frames2/
 const TOTAL_FRAMES = 472
 const SKELETON_STRIDE = 16
-const MAX_CONCURRENT_FETCHES = 8
-const MAX_CONCURRENT_DECODES = 20
 
 function getFrameUrl(slotIdx) {
   return `/images/frames2/frame${slotIdx + 1}.webp`
 }
 
-function getBitmapCacheLimit() {
+function getDeviceProfile() {
   const width = window.innerWidth || 1280
-  return width < 768 ? 40 : 72
+  const isMobile = width < 768
+  return {
+    isMobile,
+    bitmapLimit: isMobile ? 18 : 68,
+    maxFetches: isMobile ? 3 : 8,
+    maxDecodes: isMobile ? 4 : 18,
+    maxDpr: isMobile ? 1.25 : 2,
+    aheadCount: isMobile ? 10 : 32,
+    behindCount: isMobile ? 5 : 16,
+  }
 }
 
 function drawCoverSource(ctx, source, sw, sh, dw, dh) {
@@ -31,6 +38,7 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
   const containerRef = useRef(null)
   const renderCanvasRef = useRef(null)
   const overlayCanvasRef = useRef(null)
+  const isInViewportRef = useRef(true)
   const [posterReady, setPosterReady] = useState(true)
 
   useEffect(() => {
@@ -53,9 +61,9 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
     )
 
     let disposed = false
+    let profile = getDeviceProfile()
     let currentFocusSlot = initialSlot
     let prevFocusSlot = initialSlot
-    let maxBitmapLimit = getBitmapCacheLimit()
     let smoothedProgress = Math.max(0, Math.min(1, progressRef?.current ?? 0))
     let lastNow = performance.now()
     let lastDrawnSlot = -1
@@ -72,7 +80,7 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
     }
 
     const evictFarthestBitmaps = () => {
-      while (decodedBitmaps.size > maxBitmapLimit) {
+      while (decodedBitmaps.size > profile.bitmapLimit) {
         let candidate = -1
         let maxDist = -1
         for (const slotKey of decodedBitmaps.keys()) {
@@ -96,7 +104,7 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
       if (cached) return cached
 
       const blob = frameBlobs[slotIdx]
-      if (!blob || decodingSlots.has(slotIdx) || decodingSlots.size >= MAX_CONCURRENT_DECODES) {
+      if (!blob || decodingSlots.has(slotIdx) || decodingSlots.size >= profile.maxDecodes) {
         return null
       }
 
@@ -137,7 +145,7 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
     }
 
     const pickNextFetchSlot = () => {
-      // 1) Always guarantee current focus slot & immediate neighbors first
+      // 1) Guarantee current focus slot & immediate neighbors first
       for (let offset = 0; offset <= 6; offset++) {
         for (const candidate of [currentFocusSlot + offset, currentFocusSlot - offset]) {
           if (
@@ -164,7 +172,24 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
         return TOTAL_FRAMES - 1
       }
 
-      // 3) Fill remaining frames outward from current scroll focus
+      // 3) On mobile, fill even indices before odd indices for fast 50% timeline coverage
+      if (profile.isMobile) {
+        for (let offset = 2; offset < TOTAL_FRAMES; offset += 2) {
+          for (const candidate of [currentFocusSlot + offset, currentFocusSlot - offset]) {
+            if (
+              candidate >= 0 &&
+              candidate < TOTAL_FRAMES &&
+              !frameBlobs[candidate] &&
+              !fetchingSlots.has(candidate) &&
+              !failedSlots.has(candidate)
+            ) {
+              return candidate
+            }
+          }
+        }
+      }
+
+      // 4) Fill all remaining frames outward from current scroll focus
       for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
         for (const candidate of [currentFocusSlot + offset, currentFocusSlot - offset]) {
           if (
@@ -196,9 +221,8 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
         if (disposed) return
         frameBlobs[slotIdx] = blob
 
-        // Pre-decode frames close to current scroll focus or coarse keyframes
         if (
-          Math.abs(slotIdx - currentFocusSlot) <= 32 ||
+          Math.abs(slotIdx - currentFocusSlot) <= profile.aheadCount ||
           slotIdx % SKELETON_STRIDE === 0 ||
           slotIdx === TOTAL_FRAMES - 1
         ) {
@@ -213,23 +237,28 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
 
     const runFetchWorker = async () => {
       while (!disposed) {
+        // Pause background frame fetching when scrolled past Hero on mobile
+        if (profile.isMobile && !isInViewportRef.current) {
+          await new Promise((resolve) => setTimeout(resolve, 250))
+          continue
+        }
         const nextSlot = pickNextFetchSlot()
         if (nextSlot === -1) return
         await fetchFrame(nextSlot)
       }
     }
 
-    // Launch anchor frame immediately, then parallel preload workers for all 472 WebP frames
     fetchFrame(initialSlot).then(() => {
       if (disposed) return
-      for (let w = 0; w < MAX_CONCURRENT_FETCHES; w++) {
+      for (let w = 0; w < profile.maxFetches; w++) {
         runFetchWorker()
       }
     })
 
     const onResize = () => {
-      maxBitmapLimit = getBitmapCacheLimit()
+      profile = getDeviceProfile()
       resizeDirty = true
+      evictFarthestBitmaps()
     }
 
     const resizeObserver =
@@ -240,7 +269,7 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
     const paintBitmap = (bmp, slotTag, dpr, dw, dh) => {
       rCtx.setTransform(dpr, 0, 0, dpr, 0, 0)
       rCtx.imageSmoothingEnabled = true
-      rCtx.imageSmoothingQuality = 'high'
+      rCtx.imageSmoothingQuality = profile.isMobile ? 'medium' : 'high'
       rCtx.fillStyle = '#080d16'
       rCtx.fillRect(0, 0, dw, dh)
       drawCoverSource(rCtx, bmp, bmp.width, bmp.height, dw, dh)
@@ -249,7 +278,18 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
       activateCanvasSurface()
     }
 
+    const startRenderLoop = () => {
+      if (!rafId && !disposed) {
+        lastNow = performance.now()
+        rafId = requestAnimationFrame(renderLoop)
+      }
+    }
+
     const renderLoop = (now) => {
+      if (disposed || !isInViewportRef.current) {
+        rafId = 0
+        return
+      }
       rafId = requestAnimationFrame(renderLoop)
       const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001))
       lastNow = now
@@ -262,7 +302,7 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
         smoothedProgress += (rawProgress - smoothedProgress) * lerpFactor
       }
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, profile.maxDpr)
       const dw = container.clientWidth || window.innerWidth
       const dh = container.clientHeight || window.innerHeight
       const targetW = Math.round(dw * dpr)
@@ -282,11 +322,11 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
       prevFocusSlot = currentFocusSlot
       currentFocusSlot = targetIdx
 
-      const aheadCount = scrollDir >= 0 ? 34 : 16
-      const behindCount = scrollDir >= 0 ? 16 : 34
+      const ahead = scrollDir >= 0 ? profile.aheadCount : profile.behindCount
+      const behind = scrollDir >= 0 ? profile.behindCount : profile.aheadCount
       const exactBmp = decodeSlotBlob(targetIdx)
-      for (let d = 1; d <= aheadCount; d++) decodeSlotBlob(targetIdx + d)
-      for (let d = 1; d <= behindCount; d++) decodeSlotBlob(targetIdx - d)
+      for (let d = 1; d <= ahead; d++) decodeSlotBlob(targetIdx + d)
+      for (let d = 1; d <= behind; d++) decodeSlotBlob(targetIdx - d)
 
       if (exactBmp) {
         if (lastDrawnSlot !== targetIdx || resizeDirty || !canvasActivated) {
@@ -301,11 +341,27 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
       }
     }
 
-    rafId = requestAnimationFrame(renderLoop)
+    // Sleep Hero canvas rAF loop cleanly when scrolled offscreen so downstream sections run at full FPS
+    const heroRoot = container.closest('section') || container
+    const observer =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              const visible = entries[0]?.isIntersecting ?? true
+              isInViewportRef.current = visible
+              if (visible) startRenderLoop()
+            },
+            { rootMargin: '150px 0px' }
+          )
+        : null
+
+    if (observer) observer.observe(heroRoot)
+    startRenderLoop()
 
     return () => {
       disposed = true
       cancelAnimationFrame(rafId)
+      if (observer) observer.disconnect()
       if (resizeObserver) resizeObserver.disconnect()
       window.removeEventListener('resize', onResize)
       for (const bmp of decodedBitmaps.values()) {
@@ -326,9 +382,13 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
     let rafId = 0
     let wasGlowActive = false
     const start = performance.now()
+    let lastOverlayDraw = 0
 
     const drawOverlay = (now) => {
       rafId = requestAnimationFrame(drawOverlay)
+      if (!isInViewportRef.current) return
+      if (now - lastOverlayDraw < 32) return
+      lastOverlayDraw = now
 
       const t = (now - start) * 0.001
       const p = Math.max(0, Math.min(1, progressRef?.current ?? 0))
@@ -345,7 +405,8 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
 
       wasGlowActive = true
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const isMobile = (window.innerWidth || 1280) < 768
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2)
       const w = canvas.clientWidth || window.innerWidth
       const h = canvas.clientHeight || window.innerHeight
       const targetW = Math.round(w * dpr)
@@ -372,7 +433,8 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
       ctx.fillRect(0, 0, w, h)
 
       if (!reducedMotion) {
-        for (let i = 0; i < 18; i++) {
+        const particleCount = isMobile ? 10 : 18
+        for (let i = 0; i < particleCount; i++) {
           const cycle = (t * 0.55 + i * 0.13) % 1
           const px = cx + Math.sin(i * 2.4 + t) * 140
           const py = cy + 30 - cycle * 150

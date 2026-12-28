@@ -159,8 +159,14 @@ export default function WhyChooseUsSection() {
       {/* Sticky Pinned Viewport for the Round Scroll Wheel */}
       <div className="sticky top-0 flex min-h-screen flex-col justify-center overflow-hidden pt-16 pb-6 sm:pt-20 sm:pb-10">
         {/* Subtle radial glows matching liquid background */}
-        <div className="pointer-events-none absolute top-1/3 left-1/2 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-500/[0.06] blur-[130px]" />
-        <div className="pointer-events-none absolute right-[-6%] bottom-[-8%] h-80 w-80 rounded-full bg-white/[0.04] blur-[120px]" />
+        <div
+          className="pointer-events-none absolute top-1/3 left-1/2 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style={{ background: 'radial-gradient(closest-side, rgba(14,165,233,0.08), transparent)' }}
+        />
+        <div
+          className="pointer-events-none absolute right-[-6%] bottom-[-8%] h-80 w-80 rounded-full"
+          style={{ background: 'radial-gradient(closest-side, rgba(255,255,255,0.05), transparent)' }}
+        />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}

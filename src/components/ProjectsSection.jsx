@@ -251,7 +251,10 @@ export default function ProjectsSection() {
         }
       >
         {/* Atmospheric Radial Lighting */}
-        <div className="pointer-events-none absolute top-1/2 left-1/2 h-[440px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.04] blur-[140px]" />
+        <div
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[440px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style={{ background: 'radial-gradient(closest-side, rgba(255,255,255,0.05), transparent)' }}
+        />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Section Header + Category Filters */}

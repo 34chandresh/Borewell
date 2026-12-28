@@ -301,7 +301,10 @@ export default function ProcessSection() {
           }}
         >
           {/* Ambient Soft Radial Glow */}
-          <div className="pointer-events-none absolute top-1/2 left-1/2 h-[260px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-500/16 blur-[95px] sm:h-[340px] sm:w-[500px]" />
+          <div
+            className="pointer-events-none absolute top-1/2 left-1/2 h-[320px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-[400px] sm:w-[540px]"
+            style={{ background: 'radial-gradient(closest-side, rgba(14,165,233,0.16), transparent)' }}
+          />
 
           {/* Stacked Cards Container */}
           <div
