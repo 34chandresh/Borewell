@@ -27,7 +27,7 @@ function drawCoverSource(ctx, source, sw, sh, dw, dh) {
   const scale = Math.max(dw / sw, dh / sh)
   const drawW = sw * scale
   const drawH = sh * scale
-  const focalX = dw < 768 ? 0.62 : 0.5
+  const focalX = dw < 768 ? 0.42 : 0.5
   const focalY = 0.5
   const dx = (dw - drawW) * focalX
   const dy = (dh - drawH) * focalY
@@ -461,7 +461,7 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
         <img
           src={getFrameUrl(0)}
           alt="Borewell drilling rig arriving on site"
-          className="absolute inset-0 h-full w-full object-cover object-[62%_50%] md:object-center"
+          className="absolute inset-0 h-full w-full object-cover object-[42%_50%] md:object-center"
         />
       )}
 
