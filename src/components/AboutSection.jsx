@@ -8,12 +8,9 @@ import {
 } from 'framer-motion'
 import {
   ArrowUpRight,
+  Check,
   ChevronLeft,
   ChevronRight,
-  Clock,
-  Drill,
-  ShieldCheck,
-  Radar,
 } from 'lucide-react'
 import { BorewellPartDiagram } from './BorewellPartsArtwork'
 
@@ -74,27 +71,12 @@ const BOREWELL_PARTS = [
   },
 ]
 
-const CAPABILITIES = [
-  {
-    icon: Radar,
-    title: '3D Aquifer Mapping',
-    detail: 'VES resistivity scans locate deep fracture zones before drilling begins.',
-  },
-  {
-    icon: Drill,
-    title: 'Zero-Deviation Rigs',
-    detail: '1,200 CFM hydraulic DTH & rotary units engineered for basalt and granite.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'ISI Casing & Grouting',
-    detail: 'Heavy-duty MS & ribbed uPVC casing protects against collapse and seepage.',
-  },
-  {
-    icon: Clock,
-    title: '24/7 Field Dispatch',
-    detail: 'Rapid mobilization across residential, agricultural, and industrial sites.',
-  },
+const ABOUT_HIGHLIGHTS = [
+  'Experienced and certified professionals',
+  'Modern equipment and technology',
+  'Transparent pricing with no hidden costs',
+  '24/7 customer support and emergency services',
+  '100% customer satisfaction guarantee',
 ]
 
 const MILESTONES = [
@@ -290,8 +272,8 @@ export default function AboutSection() {
                           type="button"
                           onClick={() => selectPart(idx)}
                           className={`rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold transition sm:px-3 sm:text-xs ${active
-                              ? 'bg-white text-[#0B0F14]'
-                              : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white'
+                            ? 'bg-white text-[#0B0F14]'
+                            : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white'
                             }`}
                         >
                           {part.step}
@@ -326,47 +308,45 @@ export default function AboutSection() {
               </h3>
 
               <p className="mt-6 text-base leading-relaxed text-slate-300 sm:text-lg">
-                Founded in 2001,{' '}
-                <span className="font-semibold text-white">Amidhara Borewell</span> replaces
-                guesswork with geophysical science. Every project starts with subsurface 3D
-                resistivity profiling to locate deep fractured aquifers before our hydraulic rigs
-                touch the ground.
+                Expert Borewell Contractors With{' '}
+                <span className="font-semibold text-white">18+ Years Experience</span>
+              </p>
+
+              <p className="mt-4 text-base leading-relaxed text-slate-300">
+                With years of experience in the industry,{' '}
+                <span className="font-semibold text-white">Amidhara Borewell</span> has established
+                itself as a leading provider of borewell services. We combine technical expertise
+                with a commitment to quality and customer satisfaction.
               </p>
 
               <p className="mt-4 text-base leading-relaxed text-slate-400">
-                From tight residential plots requiring low-noise compact rigs to 1,500-foot
-                industrial borewells and solar pump commissioning, our certified crew delivers
-                transparent per-foot billing and verified LPH water output.
+                Our team of skilled professionals uses state-of-the-art equipment and follows
+                industry best practices to deliver reliable and efficient water solutions for both
+                residential and commercial clients.
               </p>
 
-              {/* 2x2 Capability Cards */}
-              <div className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4">
-                {CAPABILITIES.map((cap, idx) => {
-                  const Icon = cap.icon
-                  return (
-                    <motion.div
-                      key={cap.title}
-                      initial={{ opacity: 0, y: 14 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      transition={{ duration: 0.45, delay: 0.1 + idx * 0.08 }}
-                      className="group min-w-0 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-white/35 hover:bg-white/[0.05] sm:p-5"
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white transition-colors group-hover:bg-white group-hover:text-[#0B0F14]">
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        <h3 className="font-display text-base font-bold text-white">
-                          {cap.title}
-                        </h3>
-                      </div>
-                      <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                        {cap.detail}
-                      </p>
-                    </motion.div>
-                  )
-                })}
-              </div>
+              {/* Highlight Checklist */}
+              <ul className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-3.5">
+                {ABOUT_HIGHLIGHTS.map((item, idx) => (
+                  <motion.li
+                    key={item}
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.4, delay: 0.08 + idx * 0.06 }}
+                    className={`flex items-center gap-3.5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors hover:border-sky-400/35 hover:bg-white/[0.05] ${
+                      idx === ABOUT_HIGHLIGHTS.length - 1 ? 'sm:col-span-2' : ''
+                    }`}
+                  >
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-sky-400/15 text-sky-400">
+                      <Check className="h-4 w-4 stroke-[2.5]" />
+                    </span>
+                    <span className="text-sm font-medium text-slate-200 sm:text-[15px]">
+                      {item}
+                    </span>
+                  </motion.li>
+                ))}
+              </ul>
 
               {/* Bottom Milestones & Action */}
               <div className="mt-7 flex flex-wrap items-center justify-between gap-5 border-t border-white/10 pt-6 sm:mt-9 sm:gap-6 sm:pt-7">

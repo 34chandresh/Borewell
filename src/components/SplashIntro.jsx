@@ -5,6 +5,11 @@ export default function SplashIntro({ onComplete }) {
   const onCompleteRef = useRef(onComplete)
   onCompleteRef.current = onComplete
 
+  const [videoSrc] = useState(() =>
+    typeof window !== 'undefined' && (window.innerWidth || 1280) < 768
+      ? '/videos/splash-mobile.mp4'
+      : '/videos/splash.mp4'
+  )
   const exitingRef = useRef(false)
   const exitTimerRef = useRef(0)
   const [exiting, setExiting] = useState(false)
@@ -54,13 +59,13 @@ export default function SplashIntro({ onComplete }) {
   return (
     <div
       aria-label="Amidhara Borewell intro"
-      className={`fixed inset-0 z-[200] flex items-center justify-center bg-[radial-gradient(circle_at_center,#f5f5f3_0%,#e6e6e4_100%)] transition-opacity duration-500 ${
+      className={`fixed inset-0 z-[200] flex h-[100dvh] w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,#f5f5f3_0%,#e6e6e4_100%)] transition-opacity duration-500 ${
         exiting ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
       <video
         ref={videoRef}
-        src="/videos/splash.mp4"
+        src={videoSrc}
         autoPlay
         muted
         playsInline
@@ -73,7 +78,7 @@ export default function SplashIntro({ onComplete }) {
       <button
         type="button"
         onClick={triggerExit}
-        className="fixed right-4 bottom-5 z-[201] cursor-pointer rounded-full border border-zinc-900/15 bg-zinc-900/75 px-4 py-2 font-mono text-[11px] font-medium tracking-wider text-white uppercase shadow-lg backdrop-blur-sm transition hover:bg-zinc-900 active:scale-95 sm:right-6 sm:bottom-6"
+        className="fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-[201] cursor-pointer rounded-full border border-zinc-900/15 bg-zinc-900/75 px-4 py-2 font-mono text-[11px] font-medium tracking-wider text-white uppercase shadow-lg backdrop-blur-sm transition hover:bg-zinc-900 active:scale-95 sm:right-6 sm:bottom-6"
       >
         Skip
       </button>
