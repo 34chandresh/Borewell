@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 
-// 472-frame (1920x1080) WebP sequence stored in /public/images/frames2/
+// 472-frame (1920x1080) enhanced WebP sequence stored in /public/images/frames2-enhanced/
 const TOTAL_FRAMES = 472
 const SKELETON_STRIDE = 16
 
 function getFrameUrl(slotIdx) {
-  return `/images/frames2/frame${slotIdx + 1}.webp`
+  return `/images/frames2-enhanced/frame${slotIdx + 1}.webp`
 }
 
 function getDeviceProfile() {
