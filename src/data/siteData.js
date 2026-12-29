@@ -160,7 +160,7 @@ export const TESTIMONIALS = [
     project: '820 ft Farm Borewell + Solar Pump',
     rating: 5,
     quote:
-      'Two earlier local drillers gave us dry holes. TerraCore ran their 3D water survey first, pinpointed a fracture at 640 ft, and delivered 15,000 LPH in 9 hours flat.',
+      'Two earlier local drillers gave us dry holes. Amidhara Borewell ran their 3D water survey first, pinpointed a fracture at 640 ft, and delivered 15,000 LPH in 9 hours flat.',
   },
   {
     id: 2,
@@ -192,11 +192,11 @@ export const TESTIMONIALS = [
 ]
 
 export const COMPANY_INFO = {
-  name: 'TerraCore',
-  tagline: 'Borewells & Hydro Engineering',
+  name: 'Amidhara Borewell',
+  tagline: 'Drilling & Hydro Engineering',
   phone: '+91 98250 44710',
   altPhone: '+91 20 2684 9920',
-  email: 'quotes@terracoreborewells.in',
+  email: 'quotes@amidharaborewell.in',
   address: 'Plot 42, Industrial Estate Phase-II, Chakan MIDC, Pune 410501, India',
   hours: 'Mon – Sun: 6:00 AM – 9:00 PM (24/7 Emergency Rig Dispatch)',
   gst: '27AABCT8921K1Z5',

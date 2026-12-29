@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { MotionConfig } from 'framer-motion'
+import SplashIntro from './components/SplashIntro'
 import Navbar from './components/Navbar'
 import LiquidBackground from './components/LiquidBackground'
 import HeroSection from './components/HeroSection'
@@ -12,8 +14,11 @@ import ContactSection from './components/ContactSection'
 import Footer from './components/Footer'
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true)
+
   return (
     <MotionConfig reducedMotion="user">
+      {showSplash && <SplashIntro onComplete={() => setShowSplash(false)} />}
       <div className="relative min-h-screen bg-[#050810] text-zinc-100">
         <LiquidBackground />
         <Navbar />

@@ -51,25 +51,19 @@ export default function Navbar() {
           onClick={(e) => handleLinkClick(e, '#home')}
           className="group flex items-center gap-3 touch-manipulation"
         >
-          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 bg-zinc-900/90 shadow-inner">
-            <svg viewBox="0 0 28 28" className="h-6 w-6" fill="none">
-              <path d="M14 3L19 10H9L14 3Z" fill="#ffffff" />
-              <rect x="12" y="10" width="4" height="12" rx="1" fill="#e4e4e7" />
-              <path
-                d="M7 23C9.5 21 18.5 21 21 23"
-                stroke="#38bdf8"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
+          <div className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-[#0c111a]/95 p-1 shadow-inner">
+            <img
+              src="/images/amidhara-logo.png"
+              alt="Amidhara Borewell logo"
+              className="h-full w-full object-contain"
+            />
           </div>
           <div className="leading-tight">
             <span className="font-display block text-lg font-bold tracking-tight text-white">
               {COMPANY_INFO.name}
-              <span className="text-zinc-300">.</span>
             </span>
             <span className="font-mono block text-[10px] tracking-widest text-zinc-400 uppercase">
-              Borewell Engineering
+              {COMPANY_INFO.tagline}
             </span>
           </div>
         </a>

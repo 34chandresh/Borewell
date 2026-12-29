@@ -1,0 +1,19 @@
+{
+  "name": "terracore-borewells-backend",
+  "version": "1.0.0",
+  "description": "Backend Express server with CORS for TerraCore Borewells",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "borewell",
+    "express",
+    "cors"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}

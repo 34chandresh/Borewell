@@ -9,16 +9,16 @@ export default function Footer() {
           {/* Complete Company Details */}
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 bg-zinc-900">
-                <svg viewBox="0 0 28 28" className="h-6 w-6" fill="none">
-                  <path d="M14 3L19 10H9L14 3Z" fill="#ffffff" />
-                  <rect x="12" y="10" width="4" height="12" rx="1" fill="#e4e4e7" />
-                  <path d="M7 23C9.5 21 18.5 21 21 23" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
-                </svg>
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-[#0c111a]/95 p-1">
+                <img
+                  src="/images/amidhara-logo.png"
+                  alt="Amidhara Borewell logo"
+                  className="h-full w-full object-contain"
+                />
               </div>
               <div>
                 <span className="font-display text-lg font-bold text-white">
-                  {COMPANY_INFO.name} Borewells
+                  {COMPANY_INFO.name}
                 </span>
                 <span className="font-mono block text-[10px] tracking-widest text-zinc-400 uppercase">
                   {COMPANY_INFO.tagline}
@@ -93,7 +93,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-zinc-900 pt-8 text-xs text-zinc-500 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} {COMPANY_INFO.name} Borewells Pvt. Ltd. All rights
+            © {new Date().getFullYear()} {COMPANY_INFO.name} Pvt. Ltd. All rights
             reserved.
           </p>
           <p className="font-mono text-[11px] text-zinc-600">

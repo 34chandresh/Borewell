@@ -70,8 +70,10 @@ export default function HeroSection() {
           <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-8 lg:px-10">
             <div className="max-w-[490px] text-left">
               <h1 className="font-display text-[28px] leading-[1.08] font-bold tracking-[-0.02em] text-white uppercase sm:text-5xl lg:text-[52px]">
-                RELIABLE BOREWELL{' '}
-                <span className="text-white">DRILLING SOLUTIONS</span>
+                RELIABLE BOREWELL DRILLING SOLUTIONS{' '}
+                <span className="bg-gradient-to-r from-sky-200 via-[#38bdf8] to-[#0ea5e9] bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(14,165,233,0.45)]">
+                  IN VADODARA
+                </span>
               </h1>
 
               <p className="mt-3.5 max-w-[450px] text-sm leading-relaxed text-slate-200 sm:mt-5 sm:text-lg">

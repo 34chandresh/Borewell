@@ -289,11 +289,10 @@ export default function AboutSection() {
                           key={part.id}
                           type="button"
                           onClick={() => selectPart(idx)}
-                          className={`rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold transition sm:px-3 sm:text-xs ${
-                            active
+                          className={`rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold transition sm:px-3 sm:text-xs ${active
                               ? 'bg-white text-[#0B0F14]'
                               : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white'
-                          }`}
+                            }`}
                         >
                           {part.step}
                         </button>
@@ -316,17 +315,19 @@ export default function AboutSection() {
               className="w-full min-w-0 lg:col-span-6"
             >
               <h2 className="font-display text-3xl leading-[1.1] font-bold tracking-[-0.02em] text-sky-400 sm:text-4xl lg:text-[44px]">
-                About TerraCore
+                About Amidhara Borewell
               </h2>
 
               <h3 className="font-display mt-3 text-xl leading-snug font-semibold tracking-tight text-slate-200 sm:text-2xl">
-                Precision hydrogeology meets{' '}
-                <span className="text-white">heavy-duty rock drilling.</span>
+                Reliable groundwater surveys, precision borewell drilling, and{' '}
+                <span className="text-white">
+                  submersible pump solutions across Vadodara and Gujarat.
+                </span>
               </h3>
 
               <p className="mt-6 text-base leading-relaxed text-slate-300 sm:text-lg">
                 Founded in 2001,{' '}
-                <span className="font-semibold text-white">TerraCore Borewells</span> replaces
+                <span className="font-semibold text-white">Amidhara Borewell</span> replaces
                 guesswork with geophysical science. Every project starts with subsurface 3D
                 resistivity profiling to locate deep fractured aquifers before our hydraulic rigs
                 touch the ground.
