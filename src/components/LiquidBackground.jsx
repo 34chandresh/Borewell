@@ -107,8 +107,10 @@ function compileShader(gl, type, source) {
   return shader
 }
 
-export default function LiquidBackground() {
+export default function LiquidBackground({ paused = false }) {
   const canvasRef = useRef(null)
+  const pausedRef = useRef(paused)
+  pausedRef.current = paused
   const [fallbackActive, setFallbackActive] = useState(false)
 
   useEffect(() => {
@@ -231,7 +233,9 @@ export default function LiquidBackground() {
 
     const renderLoop = (now) => {
       rafId = requestAnimationFrame(renderLoop)
-      if (document.hidden || contextLost) return
+      // Pause shader redraws when hidden, under splash, or completely covered by the Hero section
+      const underHero = window.scrollY < window.innerHeight * 1.8
+      if (document.hidden || contextLost || pausedRef.current || underHero) return
       // Cap mobile WebGL redraw to ~30fps so touch scrolling stays silky smooth
       if (isMobile && now - lastDrawAt < 32) return
       lastDrawAt = now

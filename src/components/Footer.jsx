@@ -37,8 +37,12 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-[#0c111a]/95 p-1">
                 <img
-                  src="/images/amidhara-logo.png"
+                  src="/images/amidhara-logo-nav.webp"
                   alt="Amidhara Borewell logo"
+                  width="36"
+                  height="36"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-contain"
                 />
               </div>

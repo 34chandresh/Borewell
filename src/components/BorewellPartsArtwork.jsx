@@ -37,6 +37,8 @@ export function BorewellPartDiagram({ partId }) {
         <img
           src={photo.src}
           alt={photo.alt}
+          loading="lazy"
+          decoding="async"
           onError={() => setImgFailed(true)}
           className="h-full w-full object-cover brightness-[0.9] contrast-[1.06] transition-transform duration-500 ease-out group-hover:scale-105"
         />

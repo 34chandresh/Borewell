@@ -4,7 +4,12 @@ import { Phone, MapPin, Mail, Clock, Send, CheckCircle2, Wifi, Signal } from 'lu
 import { COMPANY_INFO } from '../data/siteData'
 
 function formatStatusTime() {
-  return new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+  const now = new Date()
+  const rawHours = now.getHours()
+  const period = rawHours >= 12 ? 'PM' : 'AM'
+  const hours12 = rawHours % 12 || 12
+  const minutes = String(now.getMinutes()).padStart(2, '0')
+  return `${hours12}:${minutes} ${period}`
 }
 
 const TOTAL_SPLASH_FRAMES = 75
@@ -245,9 +250,30 @@ const FLOATING_LABEL_CLASS =
 
 export default function ContactSection() {
   const phoneCardRef = useRef(null)
+  const mapContainerRef = useRef(null)
+  const [loadMap, setLoadMap] = useState(false)
   const [form, setForm] = useState(INITIAL_FORM)
   const [submitted, setSubmitted] = useState(false)
   const [phoneTime, setPhoneTime] = useState(() => formatStatusTime())
+
+  useEffect(() => {
+    const el = mapContainerRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setLoadMap(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setLoadMap(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '500px 0px' }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const update = () => setPhoneTime(formatStatusTime())
@@ -341,16 +367,25 @@ export default function ContactSection() {
               </div>
 
               {/* Embedded Google Map from reference repo */}
-              <div className="relative h-[230px] w-full overflow-hidden rounded-2xl border border-zinc-800 bg-[#0b1018] shadow-lg sm:h-[260px]">
-                <iframe
-                  title="Amidhara Borewell Vadodara Location Map"
-                  src="https://maps.google.com/maps?q=Amidhara+Borewell,+Sahajanand+Krupa+Society,+F/120,+Tarsali,+Vadodara,+Gujarat+390009&t=&z=15&ie=UTF8&iwloc=B&output=embed"
-                  style={{ border: 0, width: '100%', height: '100%', display: 'block' }}
-                  allowFullScreen
-                  loading="eager"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="block h-full w-full"
-                />
+              <div
+                ref={mapContainerRef}
+                className="relative h-[230px] w-full overflow-hidden rounded-2xl border border-zinc-800 bg-[#0b1018] shadow-lg sm:h-[260px]"
+              >
+                {loadMap ? (
+                  <iframe
+                    title="Amidhara Borewell Vadodara Location Map"
+                    src="https://maps.google.com/maps?q=Amidhara+Borewell,+Sahajanand+Krupa+Society,+F/120,+Tarsali,+Vadodara,+Gujarat+390009&t=&z=15&ie=UTF8&iwloc=B&output=embed"
+                    style={{ border: 0, width: '100%', height: '100%', display: 'block' }}
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="block h-full w-full"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-xs font-medium text-zinc-400">
+                    Loading Vadodara Location Map…
+                  </div>
+                )}
               </div>
 
               {/* Direct Google Maps Directions Button */}
@@ -399,7 +434,7 @@ export default function ContactSection() {
 
                   {/* Mobile Status Bar + Dynamic Notch */}
                   <div className="relative z-10 flex items-center justify-between border-b border-zinc-800/70 bg-[#090d15]/90 px-5 py-2.5 backdrop-blur-sm">
-                    <span className="font-mono text-[11px] font-semibold text-zinc-300">
+                    <span className="font-mono text-[11px] font-semibold whitespace-nowrap text-zinc-300 tabular-nums">
                       {phoneTime}
                     </span>
                     <div className="flex h-5 w-24 items-center justify-center rounded-full border border-zinc-800 bg-black">

@@ -24,6 +24,7 @@ export default function Navbar() {
   const handleLinkClick = (e, href) => {
     setMobileOpen(false)
     if (!href?.startsWith('#')) return
+    window.dispatchEvent(new CustomEvent('amidhara:mount-all'))
     const target = document.querySelector(href)
     if (!target) return
     e.preventDefault()
@@ -53,8 +54,11 @@ export default function Navbar() {
         >
           <div className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-[#0c111a]/95 p-1 shadow-inner">
             <img
-              src="/images/amidhara-logo.png"
+              src="/images/amidhara-logo-nav.webp"
               alt="Amidhara Borewell logo"
+              width="36"
+              height="36"
+              decoding="async"
               className="h-full w-full object-contain"
             />
           </div>

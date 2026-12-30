@@ -69,7 +69,10 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
     let lastDrawnSlot = -1
     let canvasActivated = false
     let resizeDirty = true
+    let workersStarted = false
     let rafId = 0
+
+    const startRenderLoopRef = { current: null }
 
     const activateCanvasSurface = () => {
       if (!canvasActivated) {
@@ -118,6 +121,9 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
           }
           decodedBitmaps.set(slotIdx, bmp)
           evictFarthestBitmaps()
+          if (Math.abs(slotIdx - currentFocusSlot) <= 2 && startRenderLoopRef.current) {
+            startRenderLoopRef.current()
+          }
         })
         .catch(() => {
           decodingSlots.delete(slotIdx)
@@ -248,17 +254,25 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
       }
     }
 
-    fetchFrame(initialSlot).then(() => {
-      if (disposed) return
-      for (let w = 0; w < profile.maxFetches; w++) {
-        runFetchWorker()
-      }
-    })
+    const startFetchWorkers = () => {
+      if (workersStarted || disposed) return
+      workersStarted = true
+      fetchFrame(initialSlot).then(() => {
+        if (disposed) return
+        for (let w = 0; w < profile.maxFetches; w++) {
+          runFetchWorker()
+        }
+      })
+    }
+
+    // Wait for first scroll/interaction or 2.4s idle so Hero text & poster paint with zero TBT contention
+    const idleWorkerTimer = window.setTimeout(startFetchWorkers, 2400)
 
     const onResize = () => {
       profile = getDeviceProfile()
       resizeDirty = true
       evictFarthestBitmaps()
+      startRenderLoop()
     }
 
     const resizeObserver =
@@ -279,23 +293,24 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
     }
 
     const startRenderLoop = () => {
-      if (!rafId && !disposed) {
+      if (!rafId && !disposed && isInViewportRef.current) {
         lastNow = performance.now()
         rafId = requestAnimationFrame(renderLoop)
       }
     }
+    startRenderLoopRef.current = startRenderLoop
 
     const renderLoop = (now) => {
       if (disposed || !isInViewportRef.current) {
         rafId = 0
         return
       }
-      rafId = requestAnimationFrame(renderLoop)
       const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001))
       lastNow = now
 
       const rawProgress = Math.max(0, Math.min(1, progressRef?.current ?? 0))
-      if (reducedMotion || Math.abs(rawProgress - smoothedProgress) < 0.00015) {
+      const settled = reducedMotion || Math.abs(rawProgress - smoothedProgress) < 0.00015
+      if (settled) {
         smoothedProgress = rawProgress
       } else {
         const lerpFactor = 1 - Math.exp(-dt * 24)
@@ -332,6 +347,12 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
         if (lastDrawnSlot !== targetIdx || resizeDirty || !canvasActivated) {
           paintBitmap(exactBmp, targetIdx, dpr, dw, dh)
         }
+        // Sleep rAF cleanly once exact frame matches settled scroll progress
+        if (settled && !resizeDirty) {
+          rafId = 0
+          return
+        }
+        rafId = requestAnimationFrame(renderLoop)
         return
       }
 
@@ -339,7 +360,23 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
       if (nearest && (lastDrawnSlot !== nearest.slot || resizeDirty || !canvasActivated)) {
         paintBitmap(nearest.bmp, nearest.slot, dpr, dw, dh)
       }
+
+      // Keep polling only while actively scrolling or waiting for exact frame once workers start
+      if (settled && !resizeDirty && !workersStarted) {
+        rafId = 0
+        return
+      }
+      rafId = requestAnimationFrame(renderLoop)
     }
+
+    const onScrollActivity = () => {
+      if (!workersStarted) startFetchWorkers()
+      startRenderLoop()
+    }
+
+    window.addEventListener('scroll', onScrollActivity, { passive: true })
+    window.addEventListener('wheel', startFetchWorkers, { passive: true, once: true })
+    window.addEventListener('touchmove', startFetchWorkers, { passive: true, once: true })
 
     // Sleep Hero canvas rAF loop cleanly when scrolled offscreen so downstream sections run at full FPS
     const heroRoot = container.closest('section') || container
@@ -356,14 +393,21 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
         : null
 
     if (observer) observer.observe(heroRoot)
-    startRenderLoop()
+    if ((progressRef?.current ?? 0) > 0) {
+      startFetchWorkers()
+      startRenderLoop()
+    }
 
     return () => {
       disposed = true
       cancelAnimationFrame(rafId)
+      window.clearTimeout(idleWorkerTimer)
       if (observer) observer.disconnect()
       if (resizeObserver) resizeObserver.disconnect()
       window.removeEventListener('resize', onResize)
+      window.removeEventListener('scroll', onScrollActivity)
+      window.removeEventListener('wheel', startFetchWorkers)
+      window.removeEventListener('touchmove', startFetchWorkers)
       for (const bmp of decodedBitmaps.values()) {
         if (bmp && typeof bmp.close === 'function') bmp.close()
       }
@@ -385,9 +429,12 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
     let lastOverlayDraw = 0
 
     const drawOverlay = (now) => {
-      rafId = requestAnimationFrame(drawOverlay)
+      rafId = 0
       if (!isInViewportRef.current) return
-      if (now - lastOverlayDraw < 32) return
+      if (now - lastOverlayDraw < 32) {
+        rafId = requestAnimationFrame(drawOverlay)
+        return
+      }
       lastOverlayDraw = now
 
       const t = (now - start) * 0.001
@@ -404,6 +451,7 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
       }
 
       wasGlowActive = true
+      rafId = requestAnimationFrame(drawOverlay)
 
       const isMobile = (window.innerWidth || 1280) < 768
       const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2)
@@ -448,8 +496,18 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
       }
     }
 
-    rafId = requestAnimationFrame(drawOverlay)
-    return () => cancelAnimationFrame(rafId)
+    const wakeOverlay = () => {
+      if (!rafId && (progressRef?.current ?? 0) > 0.7) {
+        rafId = requestAnimationFrame(drawOverlay)
+      }
+    }
+
+    window.addEventListener('scroll', wakeOverlay, { passive: true })
+    wakeOverlay()
+    return () => {
+      cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', wakeOverlay)
+    }
   }, [progressRef, reducedMotion])
 
   return (
@@ -461,6 +519,10 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
         <img
           src={getFrameUrl(0)}
           alt="Borewell drilling rig arriving on site"
+          width="1920"
+          height="1080"
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-[42%_50%] md:object-center"
         />
       )}

@@ -83,6 +83,7 @@ export default function HeroSection() {
               <div className="mt-6 sm:mt-8">
                 <a
                   href="#services"
+                  onClick={() => window.dispatchEvent(new CustomEvent('amidhara:mount-all'))}
                   className="type-btn inline-flex items-center gap-2.5 rounded-xl bg-white px-5 py-3 text-[#080d16] shadow-xl shadow-white/15 transition-colors hover:bg-slate-200 sm:px-7 sm:py-4"
                 >
                   Explore Our Services
