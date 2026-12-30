@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SplashIntro from './components/SplashIntro'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
+import { scrollToSection } from './utils/scrollToSection'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -105,10 +106,21 @@ export default function App() {
       startTransition(() => setMountChromeWidgets(true))
     }
 
+    const onAnchorClick = (e) => {
+      if (e.defaultPrevented) return
+      const link = e.target?.closest?.('a[href^="#"]')
+      if (!link) return
+      const href = link.getAttribute('href')
+      if (!href || href.length < 2) return
+      e.preventDefault()
+      scrollToSection(href)
+    }
+
     const idleTimer = window.setTimeout(onFirstScrollOrInput, 2200)
 
     window.addEventListener('amidhara:mount-all', onMountAll)
     window.addEventListener('hashchange', onHash)
+    document.addEventListener('click', onAnchorClick)
     window.addEventListener('scroll', onFirstScrollOrInput, { passive: true, once: true })
     window.addEventListener('pointerdown', onFirstScrollOrInput, { passive: true, once: true })
 
@@ -117,6 +129,7 @@ export default function App() {
       window.clearTimeout(refreshTimerRef.current)
       window.removeEventListener('amidhara:mount-all', onMountAll)
       window.removeEventListener('hashchange', onHash)
+      document.removeEventListener('click', onAnchorClick)
       window.removeEventListener('scroll', onFirstScrollOrInput)
       window.removeEventListener('pointerdown', onFirstScrollOrInput)
     }

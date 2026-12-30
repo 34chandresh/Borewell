@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Menu, X, PhoneCall, ArrowUpRight } from 'lucide-react'
 import { NAV_LINKS, COMPANY_INFO } from '../data/siteData'
+import { scrollToSection } from '../utils/scrollToSection'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -24,17 +25,8 @@ export default function Navbar() {
   const handleLinkClick = (e, href) => {
     setMobileOpen(false)
     if (!href?.startsWith('#')) return
-    window.dispatchEvent(new CustomEvent('amidhara:mount-all'))
-    const target = document.querySelector(href)
-    if (!target) return
     e.preventDefault()
-    requestAnimationFrame(() => {
-      const top =
-        href === '#home'
-          ? 0
-          : Math.max(0, target.getBoundingClientRect().top + window.scrollY - 72)
-      window.scrollTo({ top, behavior: 'smooth' })
-    })
+    scrollToSection(href)
   }
 
   return (
