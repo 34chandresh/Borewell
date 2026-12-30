@@ -103,9 +103,9 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h4 className="type-eyebrow text-zinc-200">
+            <h3 className="type-eyebrow text-zinc-200">
               Navigation
-            </h4>
+            </h3>
             <ul className="mt-4 space-y-2.5 text-[15px] text-zinc-300">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
@@ -119,9 +119,9 @@ export default function Footer() {
 
           {/* Services Links */}
           <div className="lg:col-span-3">
-            <h4 className="type-eyebrow text-zinc-200">
+            <h3 className="type-eyebrow text-zinc-200">
               Services
-            </h4>
+            </h3>
             <ul className="mt-4 space-y-2.5 text-[15px] text-zinc-300">
               {SERVICES.map((service) => (
                 <li key={service.id}>
@@ -135,9 +135,9 @@ export default function Footer() {
 
           {/* Registered Office Details */}
           <div className="lg:col-span-3">
-            <h4 className="type-eyebrow text-zinc-200">
+            <h3 className="type-eyebrow text-zinc-200">
               Headquarters
-            </h4>
+            </h3>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-zinc-300">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-1 h-4 w-4 shrink-0 text-white" />

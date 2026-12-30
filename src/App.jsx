@@ -81,9 +81,14 @@ function DeferredSection({ id, minHeightClass, forceAll, onMounted, children }) 
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true)
-  const [forceMountAll, setForceMountAll] = useState(() =>
-    typeof window !== 'undefined' && Boolean(window.location.hash && window.location.hash !== '#home')
-  )
+  const [forceMountAll, setForceMountAll] = useState(() => {
+    if (typeof window === 'undefined') return false
+    const hasSectionHash = Boolean(window.location.hash && window.location.hash !== '#home')
+    const isSearchCrawler = /Googlebot|bingbot|OAI-SearchBot|GPTBot|PerplexityBot|Applebot/i.test(
+      navigator.userAgent || ''
+    )
+    return hasSectionHash || isSearchCrawler
+  })
   const [mountChromeWidgets, setMountChromeWidgets] = useState(false)
   const refreshTimerRef = useRef(0)
 
@@ -118,7 +123,7 @@ export default function App() {
       scrollToSection(href)
     }
 
-    const idleTimer = window.setTimeout(onFirstScrollOrInput, 2200)
+    const idleTimer = window.setTimeout(onFirstScrollOrInput, 3600)
 
     window.addEventListener('amidhara:mount-all', onMountAll)
     window.addEventListener('hashchange', onHash)

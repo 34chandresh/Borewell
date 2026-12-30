@@ -154,13 +154,98 @@ export default function AboutSection() {
 
         <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 md:px-8 lg:px-10">
           <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-14">
-            {/* LEFT: Borewell Parts Cards with Horizontal Slide Scroll Animation */}
+            {/* Editorial Company Introduction (first in semantic DOM order: h2 before h3/h4, visually right on desktop / second on mobile) */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.65 }}
+              className="order-2 w-full min-w-0 lg:order-2 lg:col-span-6"
+            >
+              <h2 className="type-section-h2 text-sky-400">
+                About Amidhara Borewell
+              </h2>
+
+              <h3 className="type-section-lead mt-3 text-slate-200">
+                Reliable groundwater surveys, precision borewell drilling, and{' '}
+                <span className="text-white">
+                  submersible pump solutions across Vadodara and Gujarat.
+                </span>
+              </h3>
+
+              <p className="type-body mt-5 text-slate-200">
+                Expert Borewell Contractors With{' '}
+                <span className="font-semibold text-white">18+ Years Experience</span>
+              </p>
+
+              <p className="type-body mt-4 text-slate-300">
+                With years of experience in the industry,{' '}
+                <span className="font-semibold text-white">Amidhara Borewell</span> has established
+                itself as a leading provider of borewell services. We combine technical expertise
+                with a commitment to quality and customer satisfaction.
+              </p>
+
+              <p className="type-body-sm mt-4 text-slate-300">
+                Our team of skilled professionals uses state-of-the-art equipment and follows
+                industry best practices to deliver reliable and efficient water solutions for both
+                residential and commercial clients.
+              </p>
+
+              {/* Highlight Checklist */}
+              <ul className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-3.5">
+                {ABOUT_HIGHLIGHTS.map((item, idx) => (
+                  <motion.li
+                    key={item}
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.4, delay: 0.08 + idx * 0.06 }}
+                    className={`flex items-center gap-3.5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors hover:border-sky-400/35 hover:bg-white/[0.05] ${
+                      idx === ABOUT_HIGHLIGHTS.length - 1 ? 'sm:col-span-2' : ''
+                    }`}
+                  >
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-sky-400/15 text-sky-400">
+                      <Check className="h-4 w-4 stroke-[2.5]" />
+                    </span>
+                    <span className="type-body-sm font-medium text-slate-200">
+                      {item}
+                    </span>
+                  </motion.li>
+                ))}
+              </ul>
+
+              {/* Bottom Milestones & Action */}
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-5 border-t border-white/10 pt-6 sm:mt-9 sm:gap-6 sm:pt-7">
+                <div className="flex flex-wrap items-center gap-6 sm:gap-9">
+                  {MILESTONES.map((m) => (
+                    <div key={m.label}>
+                      <div className="font-display text-2xl font-extrabold tracking-tight text-white tabular-nums sm:text-3xl">
+                        {m.value}
+                      </div>
+                      <div className="mt-1 text-xs font-medium text-slate-300 sm:text-sm">
+                        {m.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <a
+                  href="#contact"
+                  className="type-btn inline-flex items-center gap-1.5 text-white transition hover:text-sky-400"
+                >
+                  Speak With an Engineer
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Borewell Parts Cards with Horizontal Slide Scroll Animation (visually left/top via CSS order) */}
             <motion.div
               initial={{ opacity: 0, x: -32 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full min-w-0 lg:col-span-6"
+              className="order-1 w-full min-w-0 lg:order-1 lg:col-span-6"
             >
               <div className="mx-auto w-full max-w-[440px] min-w-0 rounded-3xl border border-white/10 bg-[#101621]/95 p-3.5 shadow-2xl shadow-black/75 sm:max-w-[540px] sm:p-5 md:p-6 lg:max-w-none lg:p-7">
                 {/* Deck Header */}
@@ -285,91 +370,6 @@ export default function AboutSection() {
                     Scroll to slide parts
                   </span>
                 </div>
-              </div>
-            </motion.div>
-
-            {/* RIGHT: Clean Large Editorial Company Introduction */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.65 }}
-              className="w-full min-w-0 lg:col-span-6"
-            >
-              <h2 className="type-section-h2 text-sky-400">
-                About Amidhara Borewell
-              </h2>
-
-              <h3 className="type-section-lead mt-3 text-slate-200">
-                Reliable groundwater surveys, precision borewell drilling, and{' '}
-                <span className="text-white">
-                  submersible pump solutions across Vadodara and Gujarat.
-                </span>
-              </h3>
-
-              <p className="type-body mt-5 text-slate-200">
-                Expert Borewell Contractors With{' '}
-                <span className="font-semibold text-white">18+ Years Experience</span>
-              </p>
-
-              <p className="type-body mt-4 text-slate-300">
-                With years of experience in the industry,{' '}
-                <span className="font-semibold text-white">Amidhara Borewell</span> has established
-                itself as a leading provider of borewell services. We combine technical expertise
-                with a commitment to quality and customer satisfaction.
-              </p>
-
-              <p className="type-body-sm mt-4 text-slate-300">
-                Our team of skilled professionals uses state-of-the-art equipment and follows
-                industry best practices to deliver reliable and efficient water solutions for both
-                residential and commercial clients.
-              </p>
-
-              {/* Highlight Checklist */}
-              <ul className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-3.5">
-                {ABOUT_HIGHLIGHTS.map((item, idx) => (
-                  <motion.li
-                    key={item}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.4, delay: 0.08 + idx * 0.06 }}
-                    className={`flex items-center gap-3.5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-colors hover:border-sky-400/35 hover:bg-white/[0.05] ${
-                      idx === ABOUT_HIGHLIGHTS.length - 1 ? 'sm:col-span-2' : ''
-                    }`}
-                  >
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-sky-400/15 text-sky-400">
-                      <Check className="h-4 w-4 stroke-[2.5]" />
-                    </span>
-                    <span className="type-body-sm font-medium text-slate-200">
-                      {item}
-                    </span>
-                  </motion.li>
-                ))}
-              </ul>
-
-              {/* Bottom Milestones & Action */}
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-5 border-t border-white/10 pt-6 sm:mt-9 sm:gap-6 sm:pt-7">
-                <div className="flex flex-wrap items-center gap-6 sm:gap-9">
-                  {MILESTONES.map((m) => (
-                    <div key={m.label}>
-                      <div className="font-display text-2xl font-extrabold tracking-tight text-white tabular-nums sm:text-3xl">
-                        {m.value}
-                      </div>
-                      <div className="mt-1 text-xs font-medium text-slate-300 sm:text-sm">
-                        {m.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <a
-                  href="#contact"
-                  className="type-btn inline-flex items-center gap-1.5 text-white transition hover:text-sky-400"
-                >
-                  Speak With an Engineer
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
               </div>
             </motion.div>
           </div>

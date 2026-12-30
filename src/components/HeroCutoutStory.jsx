@@ -265,8 +265,8 @@ export default function HeroCutoutStory({ progressRef, reducedMotion }) {
       })
     }
 
-    // Wait for first scroll/interaction or 2.4s idle so Hero text & poster paint with zero TBT contention
-    const idleWorkerTimer = window.setTimeout(startFetchWorkers, 2400)
+    // Wait for first scroll/interaction or 3.8s idle so initial paint & Splash finish with zero TBT contention
+    const idleWorkerTimer = window.setTimeout(startFetchWorkers, 3800)
 
     const onResize = () => {
       profile = getDeviceProfile()
