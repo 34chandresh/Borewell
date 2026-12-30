@@ -12,10 +12,12 @@ const LiquidBackground = lazy(() => import('./components/LiquidBackground'))
 const MotionWrapper = lazy(() => import('./components/MotionWrapper'))
 const AboutSection = lazy(() => import('./components/AboutSection'))
 const ServicesSection = lazy(() => import('./components/ServicesSection'))
+const ProductsSection = lazy(() => import('./components/ProductsSection'))
 const WhyChooseUsSection = lazy(() => import('./components/WhyChooseUsSection'))
 const ProjectsSection = lazy(() => import('./components/ProjectsSection'))
 const ProcessSection = lazy(() => import('./components/ProcessSection'))
 const TestimonialsSection = lazy(() => import('./components/TestimonialsSection'))
+const FaqSection = lazy(() => import('./components/FaqSection'))
 const ContactSection = lazy(() => import('./components/ContactSection'))
 const Footer = lazy(() => import('./components/Footer'))
 const WhatsappButton = lazy(() => import('./components/WhatsappButton'))
@@ -165,6 +167,14 @@ export default function App() {
               <ServicesSection />
             </DeferredSection>
             <DeferredSection
+              id="products"
+              minHeightClass="min-h-[920px]"
+              forceAll={forceMountAll}
+              onMounted={scheduleScrollRefresh}
+            >
+              <ProductsSection />
+            </DeferredSection>
+            <DeferredSection
               id="why-choose-us"
               minHeightClass="min-h-[260vh]"
               forceAll={forceMountAll}
@@ -195,6 +205,14 @@ export default function App() {
               onMounted={scheduleScrollRefresh}
             >
               <TestimonialsSection />
+            </DeferredSection>
+            <DeferredSection
+              id="faq"
+              minHeightClass="min-h-[760px]"
+              forceAll={forceMountAll}
+              onMounted={scheduleScrollRefresh}
+            >
+              <FaqSection />
             </DeferredSection>
             <DeferredSection
               id="contact"

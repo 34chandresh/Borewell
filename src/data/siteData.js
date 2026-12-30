@@ -2,8 +2,73 @@ export const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
+  { label: 'Products', href: '#products' },
   { label: 'Work In Action', href: '#projects' },
+  { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },
+]
+
+export const PRODUCTS = [
+  {
+    id: 'pump-05hp',
+    name: '0.5 HP Submersible Pump',
+    desc: 'Ideal for domestic use and small water requirements',
+    price: '₹5,500',
+    gst: '*Price inclusive of GST',
+    power: '0.5 HP',
+    phase: 'Single Phase',
+    head: 'Up to 30 meters',
+    flow: 'Up to 1800 LPH',
+    features: [
+      'Power: 0.5 HP',
+      'Energy efficient motor',
+      'Corrosion-resistant body',
+      'Built-in thermal overload protection',
+      'Easy installation and maintenance',
+      '1-year warranty',
+    ],
+    img: '/images/products/product.webp',
+  },
+  {
+    id: 'pump-1hp',
+    name: '1 HP Submersible Pump',
+    desc: 'Perfect for medium-sized homes and agricultural needs',
+    price: '₹6,500',
+    gst: '*Price inclusive of GST',
+    power: '1 HP',
+    phase: 'Single Phase',
+    head: 'Up to 45 meters',
+    flow: 'Up to 3600 LPH',
+    features: [
+      'Power: 1 HP',
+      'High-performance motor',
+      'Stainless steel construction',
+      'Thermal protection',
+      'Low maintenance design',
+      '1-year warranty',
+    ],
+    img: '/images/products/product.webp',
+  },
+  {
+    id: 'pump-15hp',
+    name: '1.5 HP Submersible Pump',
+    desc: 'Suitable for farms and larger residential applications',
+    price: '₹9,000',
+    gst: '*Price inclusive of GST',
+    power: '1.5 HP',
+    phase: 'Single/Three Phase',
+    head: 'Up to 60 meters',
+    flow: 'Up to 5400 LPH',
+    features: [
+      'Power: 1.5 HP',
+      'Heavy-duty motor',
+      'Superior build quality',
+      'Enhanced protection features',
+      'Efficient water delivery',
+      '1-year warranty',
+    ],
+    img: '/images/products/product.webp',
+  },
 ]
 
 export const HERO_STATS = [
@@ -234,6 +299,54 @@ export const TESTIMONIALS = [
     rating: 5,
     quote:
       'Good experience with Amidhara Borewell. The staff was cooperative and handled the drilling work very efficiently. They completed the work within the expected time and maintained proper communication throughout.',
+  },
+]
+
+export const FAQS = [
+  {
+    question: 'What is the deepest borewell that can be drilled in Vadodara?',
+    answer:
+      'Using advanced rotary and DTH drilling machinery, we can drill borewells up to 1,500 feet deep depending on the soil structure and groundwater level in your area.',
+  },
+  {
+    question: 'Which borewell drilling techniques do you use?',
+    answer:
+      'We use modern Rotary and DTH (Down-The-Hole) drilling technology, which ensures faster drilling and greater precision for residential, commercial, and agricultural projects.',
+  },
+  {
+    question: 'How long does a borewell installation take in Vadodara?',
+    answer:
+      'Most borewell drilling and installation projects take around 3–7 days depending on depth and soil conditions.',
+  },
+  {
+    question: 'Do you provide water quality testing services?',
+    answer:
+      'Yes, we offer complete water testing including TDS, pH, hardness and safety checks to ensure the water is suitable for drinking or usage.',
+  },
+  {
+    question: 'Do you offer borewell maintenance and repair?',
+    answer:
+      'Yes, we provide repair, cleaning, pump servicing, borewell flushing, and troubleshooting for low water output or pump failure.',
+  },
+  {
+    question: 'Which locations do you cover?',
+    answer:
+      'We serve the entire Vadodara region including Tarsali, Manjalpur, Makarpura, Atladara, Gotri, Waghodia Road, Ajwa Road, and nearby areas across Gujarat.',
+  },
+  {
+    question: 'Do you provide emergency borewell services?',
+    answer:
+      'Yes, we offer 24/7 emergency borewell and submersible pump support for urgent breakdowns.',
+  },
+  {
+    question: 'What is the approximate cost of a borewell in Vadodara?',
+    answer:
+      'Borewell drilling cost depends on depth, diameter, soil, and pump type. Contact us for a free estimate.',
+  },
+  {
+    question: 'How do you check water availability before drilling?',
+    answer:
+      'We perform geological and geophysical groundwater surveys to ensure the most promising drilling point.',
   },
 ]
 

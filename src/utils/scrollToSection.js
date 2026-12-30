@@ -76,11 +76,11 @@ export async function scrollToSection(href) {
   window.dispatchEvent(new CustomEvent('amidhara:mount-all'))
 
   // Wait for lazy below-the-fold sections & GSAP pin spacers to mount before computing target Y
-  const deadline = performance.now() + 1500
+  const deadline = performance.now() + 1800
   while (performance.now() < deadline) {
-    const sections = document.querySelectorAll('main section').length
+    const unmounted = document.querySelectorAll('main > [aria-hidden="true"]').length
     const target = document.querySelector(href)
-    if (sections >= 8 && target && target.tagName === 'SECTION') {
+    if (unmounted === 0 && target && target.tagName === 'SECTION') {
       break
     }
     await new Promise((r) => requestAnimationFrame(r))
