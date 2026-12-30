@@ -29,7 +29,7 @@ function InstagramIcon({ className = 'h-[18px] w-[18px]' }) {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-zinc-900/80 bg-[#05070a]/72 backdrop-blur-md pt-16 pb-10">
+    <footer className="border-t border-zinc-900/80 bg-[#05070a]/72 backdrop-blur-md pt-16 pb-24 sm:pb-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Complete Company Details */}

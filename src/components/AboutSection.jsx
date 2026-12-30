@@ -170,7 +170,7 @@ export default function AboutSection() {
                       Borewell Parts · {BOREWELL_PARTS[activeIndex].step} / 0
                       {BOREWELL_PARTS.length}
                     </div>
-                    <h3 className="type-heading-sm mt-0.5 truncate text-white sm:mt-1">
+                    <h3 className="font-display mt-0.5 text-[15px] font-bold leading-snug tracking-tight text-white sm:mt-1 sm:text-xl">
                       Inside Every Borewell Assembly
                     </h3>
                   </div>

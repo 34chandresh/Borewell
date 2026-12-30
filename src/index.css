@@ -219,3 +219,15 @@
     animation: none !important;
   }
 }
+
+/* Prevent native iOS/Android center play-button overlay on autoplay background/splash videos */
+.splash-video-no-controls::-webkit-media-controls,
+.splash-video-no-controls::-webkit-media-controls-enclosure,
+.splash-video-no-controls::-webkit-media-controls-panel,
+.splash-video-no-controls::-webkit-media-controls-start-playback-button,
+.splash-video-no-controls::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  opacity: 0 !important;
+  -webkit-appearance: none !important;
+  pointer-events: none !important;
+}
