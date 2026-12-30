@@ -152,21 +152,21 @@ export default function WhyChooseCard({ item, index, isActive = false }) {
               </motion.div>
 
               <span
-                className={`rounded-full border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-wide tabular-nums transition-colors ${
                   isActive
                     ? 'border-white/35 bg-white/15 text-white'
-                    : 'border-zinc-800 bg-zinc-900/80 text-zinc-400'
+                    : 'border-zinc-800 bg-zinc-900/80 text-zinc-300'
                 }`}
               >
                 0{index + 1} · {item.badge}
               </span>
             </div>
 
-            <h3 className="font-display mt-5 text-xl font-bold text-white">
+            <h3 className="type-card-h3 mt-5 text-white">
               {item.title}
             </h3>
 
-            <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+            <p className="type-body-sm mt-2.5 text-zinc-300">
               {item.description}
             </p>
           </div>
@@ -175,7 +175,7 @@ export default function WhyChooseCard({ item, index, isActive = false }) {
             style={tiltEnabled ? { transform: 'translateZ(12px)' } : undefined}
             className="relative z-10 mt-6 border-t border-zinc-800/80 pt-4"
           >
-            <div className="flex items-center gap-2 text-xs font-medium text-zinc-200">
+            <div className="flex items-center gap-2 text-[13px] font-medium text-zinc-200">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-sky-400" />
               <span>{item.highlight}</span>
             </div>

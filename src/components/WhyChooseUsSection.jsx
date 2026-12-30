@@ -177,18 +177,18 @@ export default function WhyChooseUsSection() {
             transition={{ duration: 0.55 }}
             className="mx-auto max-w-2xl text-center"
           >
-            <h2 className="font-display text-3xl leading-[1.1] font-bold tracking-[-0.02em] text-sky-400 sm:text-4xl lg:text-[44px]">
+            <h2 className="type-section-h2 text-sky-400">
               Why Choose Us
             </h2>
 
-            <p className="font-display mt-3 text-xl leading-snug font-semibold tracking-tight text-zinc-200 sm:text-2xl">
+            <p className="type-section-lead mt-3 text-zinc-200">
               Why Choose{' '}
-              <span className="bg-gradient-to-r from-white via-zinc-200 to-sky-400 bg-clip-text text-transparent">
+              <span className="text-white">
                 Amidhara Borewell
               </span>
             </p>
 
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+            <p className="type-body-sm mt-3 text-zinc-300">
               Accurate groundwater surveys, ISI-grade casing, and honest per-foot pricing across
               Vadodara.
             </p>

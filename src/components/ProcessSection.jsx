@@ -280,13 +280,13 @@ export default function ProcessSection() {
       <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl leading-[1.1] font-bold tracking-[-0.02em] text-sky-400 sm:text-4xl lg:text-[44px]">
+          <h2 className="type-section-h2 text-sky-400">
             Working Process
           </h2>
-          <p className="font-display mt-2 text-lg leading-snug font-semibold tracking-tight text-zinc-200 sm:mt-2.5 sm:text-2xl">
+          <p className="type-section-lead mt-2 text-zinc-200 sm:mt-2.5">
             From Groundwater Survey to Reliable Water Flow
           </p>
-          <p className="mt-2 text-xs leading-relaxed text-zinc-400 sm:mt-2.5 sm:text-base">
+          <p className="type-body-sm mt-2 text-zinc-300 sm:mt-2.5">
             Most borewell drilling and pump installation projects across Vadodara complete within
             3–7 days through this 4-stage workflow.
           </p>
@@ -369,7 +369,7 @@ export default function ProcessSection() {
                     >
                       <div className="flex items-center gap-3">
                         <div
-                          className="font-mono flex h-11 w-11 items-center justify-center rounded-2xl border border-white/25 bg-[#070b13]/90 text-base font-bold text-white shadow-lg sm:h-12 sm:w-12"
+                          className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/25 bg-[#070b13]/90 text-base font-bold text-white tabular-nums shadow-lg sm:h-12 sm:w-12"
                           style={{
                             boxShadow: isActive
                               ? `0 10px 26px -6px ${visual.ringColor}`
@@ -384,7 +384,7 @@ export default function ProcessSection() {
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="rounded-lg border border-zinc-700/80 bg-zinc-900/90 px-2.5 py-1 font-mono text-[11px] text-zinc-300">
+                        <span className="rounded-lg border border-zinc-700/80 bg-zinc-900/90 px-2.5 py-1 text-[11px] font-medium text-zinc-200 tabular-nums">
                           {item.duration}
                         </span>
                         <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 text-sky-300">
@@ -398,10 +398,10 @@ export default function ProcessSection() {
                       className="relative z-10 my-auto pt-3"
                       style={{ transform: 'translateZ(34px)' }}
                     >
-                      <h3 className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
+                      <h3 className="type-card-h3 text-white">
                         {item.title}
                       </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-zinc-300 sm:mt-3 sm:text-[15px]">
+                      <p className="type-body-sm mt-2.5 text-zinc-300 sm:mt-3">
                         {item.description}
                       </p>
                     </div>
@@ -411,7 +411,7 @@ export default function ProcessSection() {
                       className="relative z-10 flex items-center justify-between border-t border-white/10 pt-3.5"
                       style={{ transform: 'translateZ(16px)' }}
                     >
-                      <span className="font-mono text-[11px] tracking-[0.14em] text-zinc-400 uppercase">
+                      <span className="type-eyebrow text-zinc-300 tabular-nums">
                         Stage {item.step} of 04
                       </span>
                     </div>

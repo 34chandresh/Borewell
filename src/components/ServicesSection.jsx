@@ -181,20 +181,22 @@ function StackedServiceCard({ service, index, total, scrollYProgress }) {
                   <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                 </div>
                 <div>
-                  <h3 className="font-display text-xl font-bold text-white transition-colors group-hover:text-zinc-200 sm:text-[1.65rem]">
+                  <h3 className="type-card-h3 text-white transition-colors group-hover:text-zinc-200">
                     {service.title}
                   </h3>
-                  <p className="font-mono text-xs text-sky-400">{service.subtitle}</p>
+                  <p className="mt-0.5 text-xs font-medium tracking-wide text-sky-400 sm:text-sm">
+                    {service.subtitle}
+                  </p>
                 </div>
               </div>
 
-              <p className="mt-3.5 text-sm leading-relaxed text-zinc-300 sm:mt-4 sm:text-base">
+              <p className="type-body-sm mt-3.5 text-zinc-300 sm:mt-4">
                 {service.description}
               </p>
 
               <a
                 href="#contact"
-                className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-white transition hover:text-zinc-300 sm:mt-5"
+                className="type-btn mt-4 inline-flex items-center gap-1.5 text-white transition hover:text-sky-400 sm:mt-5"
               >
                 Book {service.title}
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -210,8 +212,8 @@ function StackedServiceCard({ service, index, total, scrollYProgress }) {
 
               <ul className="space-y-1.5 pt-1">
                 {service.highlights.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-xs text-zinc-200">
-                    <Check className="h-3.5 w-3.5 shrink-0 text-white" />
+                  <li key={item} className="flex items-center gap-2 text-[13px] leading-snug text-zinc-200">
+                    <Check className="h-3.5 w-3.5 shrink-0 text-sky-400" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -243,14 +245,14 @@ export default function ServicesSection() {
           className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
         >
           <div className="max-w-2xl">
-            <h2 className="font-display text-3xl leading-[1.1] font-bold tracking-[-0.02em] text-sky-400 sm:text-4xl lg:text-[44px]">
+            <h2 className="type-section-h2 text-sky-400">
               Our Services
             </h2>
-            <p className="font-display mt-3 text-xl leading-snug font-semibold tracking-tight text-zinc-300 sm:text-2xl">
+            <p className="type-section-lead mt-3 text-zinc-200">
               Borewell Drilling &amp; Pump Installation in Vadodara
             </p>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-zinc-400">
+          <p className="type-body-sm max-w-md text-zinc-300">
             Complete borewell drilling, pump installation, TDS water quality testing, flushing,
             maintenance, and 24/7 emergency service across Vadodara, Gujarat.
           </p>

@@ -15,7 +15,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth >= 768) setMobileOpen(false)
+      if (window.innerWidth >= 1024) setMobileOpen(false)
     }
     window.addEventListener('resize', onResize, { passive: true })
     return () => window.removeEventListener('resize', onResize)
@@ -59,23 +59,23 @@ export default function Navbar() {
             />
           </div>
           <div className="leading-tight">
-            <span className="font-display block text-lg font-bold tracking-tight text-white">
+            <span className="font-display block text-[17px] font-bold tracking-[-0.015em] text-white sm:text-lg">
               {COMPANY_INFO.name}
             </span>
-            <span className="font-mono block text-[10px] tracking-widest text-zinc-400 uppercase">
+            <span className="block text-[10px] font-medium tracking-[0.16em] text-zinc-400 uppercase">
               {COMPANY_INFO.tagline}
             </span>
           </div>
         </a>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden items-center gap-5 md:flex lg:gap-8">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
-              className="group relative text-sm font-medium text-zinc-300 transition-colors hover:text-white"
+              className="group relative whitespace-nowrap text-[15px] font-medium tracking-[-0.005em] text-zinc-200 transition-colors hover:text-white"
             >
               {link.label}
               <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-white transition-all duration-300 group-hover:w-full" />
@@ -84,10 +84,10 @@ export default function Navbar() {
         </nav>
 
         {/* Actions */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <a
             href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, '')}`}
-            className="hidden items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/70 px-3 py-2 font-mono text-xs text-zinc-300 transition hover:border-zinc-700 hover:text-white lg:flex"
+            className="hidden items-center gap-2 whitespace-nowrap rounded-lg border border-zinc-800 bg-zinc-900/70 px-3.5 py-2 text-xs font-medium tracking-tight text-zinc-200 tabular-nums transition hover:border-zinc-700 hover:text-white xl:flex"
           >
             <PhoneCall className="h-3.5 w-3.5 text-sky-400" />
             {COMPANY_INFO.phone}
@@ -95,21 +95,21 @@ export default function Navbar() {
           <a
             href="#contact"
             onClick={(e) => handleLinkClick(e, '#contact')}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200"
+            className="type-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-4 py-2 text-zinc-950 transition hover:bg-zinc-200"
           >
             Get a Quote
             <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
 
-        {/* Mobile Hamburger */}
+        {/* Mobile / Tablet Hamburger */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
           aria-label="Toggle navigation menu"
-          className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-xl border border-zinc-700/90 bg-zinc-900/90 p-2.5 text-zinc-100 touch-manipulation select-none active:scale-95 md:hidden"
+          className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-xl border border-zinc-700/90 bg-zinc-900/90 p-2.5 text-zinc-100 touch-manipulation select-none active:scale-95 lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -119,7 +119,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-zinc-800/80 bg-[#0a0d13]/98 shadow-2xl backdrop-blur-md md:hidden"
+          className="border-t border-zinc-800/80 bg-[#0a0d13]/98 shadow-2xl backdrop-blur-md lg:hidden"
         >
           <div className="space-y-1.5 px-4 pt-3 pb-5">
             {NAV_LINKS.map((link) => (

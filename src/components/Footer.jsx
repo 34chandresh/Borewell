@@ -43,22 +43,22 @@ export default function Footer() {
                 />
               </div>
               <div>
-                <span className="font-display text-lg font-bold text-white">
+                <span className="font-display text-lg font-bold tracking-tight text-white">
                   {COMPANY_INFO.name}
                 </span>
-                <span className="font-mono block text-[10px] tracking-widest text-zinc-400 uppercase">
+                <span className="block text-[10px] font-medium tracking-[0.16em] text-zinc-400 uppercase">
                   {COMPANY_INFO.tagline}
                 </span>
               </div>
             </div>
 
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
+            <p className="type-body-sm mt-4 max-w-sm text-zinc-300">
               Your trusted partner for reliable borewell drilling, submersible pump installation,
               water quality testing, and 24/7 emergency repair services across Vadodara and
               Gujarat.
             </p>
 
-            <div className="mt-5 inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/70 px-3 py-1.5 font-mono text-[11px] text-zinc-300">
+            <div className="mt-5 inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/70 px-3 py-1.5 text-xs font-medium text-zinc-200">
               <ShieldCheck className="h-4 w-4 text-emerald-400" />
               4.9★ Google Verified · 1,500+ Customers in Vadodara
             </div>
@@ -99,10 +99,10 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h4 className="font-mono text-xs font-semibold tracking-wider text-zinc-200 uppercase">
+            <h4 className="type-eyebrow text-zinc-200">
               Navigation
             </h4>
-            <ul className="mt-4 space-y-2.5 text-sm text-zinc-400">
+            <ul className="mt-4 space-y-2.5 text-[15px] text-zinc-300">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <a href={link.href} className="transition hover:text-white">
@@ -115,14 +115,14 @@ export default function Footer() {
 
           {/* Services Links */}
           <div className="lg:col-span-3">
-            <h4 className="font-mono text-xs font-semibold tracking-wider text-zinc-200 uppercase">
+            <h4 className="type-eyebrow text-zinc-200">
               Services
             </h4>
-            <ul className="mt-4 space-y-2.5 text-sm text-zinc-400">
+            <ul className="mt-4 space-y-2.5 text-[15px] text-zinc-300">
               {SERVICES.map((service) => (
                 <li key={service.id}>
                   <a href="#services" className="transition hover:text-sky-400">
-                    {service.title} — <span className="text-zinc-500">{service.depth}</span>
+                    {service.title} — <span className="text-zinc-400">{service.depth}</span>
                   </a>
                 </li>
               ))}
@@ -131,19 +131,19 @@ export default function Footer() {
 
           {/* Registered Office Details */}
           <div className="lg:col-span-3">
-            <h4 className="font-mono text-xs font-semibold tracking-wider text-zinc-200 uppercase">
+            <h4 className="type-eyebrow text-zinc-200">
               Headquarters
             </h4>
-            <ul className="mt-4 space-y-3 text-sm text-zinc-400">
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-zinc-300">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-white" />
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-white" />
                 <span>{COMPANY_INFO.address}</span>
               </li>
-              <li className="flex items-center gap-2.5">
+              <li className="flex items-center gap-2.5 tabular-nums">
                 <Phone className="h-4 w-4 shrink-0 text-sky-400" />
                 <span>{COMPANY_INFO.phone}</span>
               </li>
-              <li className="flex items-center gap-2.5">
+              <li className="flex items-center gap-2.5 break-all">
                 <Mail className="h-4 w-4 shrink-0 text-white" />
                 <span>{COMPANY_INFO.email}</span>
               </li>
@@ -151,11 +151,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-zinc-900 pt-8 text-xs text-zinc-500 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-zinc-900 pt-8 text-xs text-zinc-400 sm:flex-row">
           <p>
             © {new Date().getFullYear()} {COMPANY_INFO.name}. All rights reserved.
           </p>
-          <p className="font-mono text-[11px] text-zinc-600">
+          <p className="text-xs font-medium text-zinc-400">
             {COMPANY_INFO.hours}
           </p>
         </div>

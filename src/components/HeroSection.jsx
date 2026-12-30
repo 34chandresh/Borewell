@@ -68,22 +68,22 @@ export default function HeroSection() {
         {/* Left-Aligned Hero Copy */}
         <div className="relative z-10 flex flex-1 items-center">
           <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-8 lg:px-10">
-            <div className="max-w-[490px] text-left">
-              <h1 className="font-display text-[28px] leading-[1.08] font-bold tracking-[-0.02em] text-white uppercase sm:text-5xl lg:text-[52px]">
+            <div className="max-w-[590px] text-left">
+              <h1 className="type-hero-h1 text-white uppercase drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)]">
                 RELIABLE BOREWELL DRILLING SOLUTIONS{' '}
-                <span className="bg-gradient-to-r from-sky-200 via-[#38bdf8] to-[#0ea5e9] bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(14,165,233,0.45)]">
+                <span className="inline-block bg-gradient-to-r from-sky-200 via-[#38bdf8] to-[#0ea5e9] bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(14,165,233,0.45)]">
                   IN VADODARA
                 </span>
               </h1>
 
-              <p className="mt-3.5 max-w-[450px] text-sm leading-relaxed text-slate-200 sm:mt-5 sm:text-lg">
+              <p className="type-body mt-4 max-w-[500px] text-slate-200 drop-shadow-[0_1px_10px_rgba(0,0,0,0.6)] sm:mt-5">
                 Advanced Technology. Expert Drilling. Reliable Water Solutions.
               </p>
 
-              <div className="mt-5 sm:mt-8">
+              <div className="mt-6 sm:mt-8">
                 <a
                   href="#services"
-                  className="inline-flex items-center gap-2.5 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#080d16] shadow-xl shadow-white/15 transition-colors hover:bg-slate-200 sm:px-7 sm:py-4 sm:text-[15px]"
+                  className="type-btn inline-flex items-center gap-2.5 rounded-xl bg-white px-5 py-3 text-[#080d16] shadow-xl shadow-white/15 transition-colors hover:bg-slate-200 sm:px-7 sm:py-4"
                 >
                   Explore Our Services
                   <ArrowRight className="h-4 w-4" />
@@ -95,8 +95,8 @@ export default function HeroSection() {
 
         {/* Bottom Scroll Indicator & Progress */}
         <div className="relative z-10 w-full bg-gradient-to-t from-[#080d16]/90 via-[#080d16]/55 to-transparent">
-          <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-4 py-4 sm:gap-6 sm:px-8 sm:py-5 lg:px-10">
-            <div className="flex items-center gap-2.5 font-mono text-[10px] tracking-[0.12em] text-slate-300 uppercase sm:gap-3 sm:text-[11px] sm:tracking-[0.14em]">
+          <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 py-4 pr-4 pl-20 sm:gap-6 sm:py-5 sm:pr-8 sm:pl-20 lg:px-10 xl:pl-16">
+            <div className="type-eyebrow flex items-center gap-2.5 text-slate-200 sm:gap-3">
               <ArrowDown
                 className={`h-3.5 w-3.5 shrink-0 text-white ${reducedMotion ? '' : 'animate-bounce'}`}
               />

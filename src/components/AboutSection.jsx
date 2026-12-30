@@ -166,11 +166,11 @@ export default function AboutSection() {
                 {/* Deck Header */}
                 <div className="mb-3.5 flex items-center justify-between gap-2 sm:mb-5 sm:gap-3">
                   <div className="min-w-0">
-                    <div className="font-mono text-[10px] font-semibold tracking-[0.14em] text-white/80 uppercase sm:text-xs sm:tracking-[0.16em]">
+                    <div className="type-eyebrow text-sky-400/90">
                       Borewell Parts · {BOREWELL_PARTS[activeIndex].step} / 0
                       {BOREWELL_PARTS.length}
                     </div>
-                    <h3 className="font-display mt-0.5 truncate text-base font-bold text-white sm:mt-1 sm:text-xl lg:text-2xl">
+                    <h3 className="type-heading-sm mt-0.5 truncate text-white sm:mt-1">
                       Inside Every Borewell Assembly
                     </h3>
                   </div>
@@ -211,32 +211,32 @@ export default function AboutSection() {
                           <BorewellPartDiagram partId={part.id} />
 
                           <div className="mt-3.5 flex items-start justify-between gap-2 sm:mt-4 lg:mt-5 lg:items-center lg:gap-3">
-                            <h4 className="font-display min-w-0 text-base leading-snug font-bold text-white sm:text-xl lg:text-[26px]">
+                            <h4 className="type-card-h3 min-w-0 text-white">
                               {part.name}
                             </h4>
-                            <span className="shrink-0 pt-0.5 font-mono text-[10px] font-semibold text-slate-400 sm:text-xs lg:pt-0">
+                            <span className="shrink-0 pt-0.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase tabular-nums sm:text-xs lg:pt-0">
                               PART {part.step}
                             </span>
                           </div>
 
-                          <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:mt-2.5 sm:min-h-[54px] sm:text-sm lg:min-h-[68px] lg:text-base">
+                          <p className="type-body-sm mt-2.5 text-slate-300 sm:min-h-[54px] lg:min-h-[68px]">
                             {part.description}
                           </p>
 
                           <div className="mt-3.5 grid grid-cols-2 gap-3 border-t border-white/10 pt-3 sm:mt-4 sm:gap-4 sm:pt-4 lg:mt-5">
                             <div className="min-w-0">
-                              <div className="font-mono text-[9px] tracking-[0.12em] text-slate-400 uppercase sm:text-[10px] sm:tracking-[0.14em]">
+                              <div className="text-[10px] font-semibold tracking-[0.14em] text-slate-400 uppercase sm:text-[11px]">
                                 Material
                               </div>
-                              <div className="mt-0.5 break-words text-xs font-semibold text-white sm:text-sm">
+                              <div className="mt-0.5 break-words text-[13px] font-semibold text-white sm:text-sm">
                                 {part.material}
                               </div>
                             </div>
                             <div className="min-w-0">
-                              <div className="font-mono text-[9px] tracking-[0.12em] text-slate-400 uppercase sm:text-[10px] sm:tracking-[0.14em]">
+                              <div className="text-[10px] font-semibold tracking-[0.14em] text-slate-400 uppercase sm:text-[11px]">
                                 Standard Spec
                               </div>
-                              <div className="mt-0.5 break-words font-mono text-xs font-semibold text-white sm:text-sm">
+                              <div className="mt-0.5 break-words text-[13px] font-semibold text-white tabular-nums sm:text-sm">
                                 {part.rating}
                               </div>
                             </div>
@@ -296,30 +296,30 @@ export default function AboutSection() {
               transition={{ duration: 0.65 }}
               className="w-full min-w-0 lg:col-span-6"
             >
-              <h2 className="font-display text-3xl leading-[1.1] font-bold tracking-[-0.02em] text-sky-400 sm:text-4xl lg:text-[44px]">
+              <h2 className="type-section-h2 text-sky-400">
                 About Amidhara Borewell
               </h2>
 
-              <h3 className="font-display mt-3 text-xl leading-snug font-semibold tracking-tight text-slate-200 sm:text-2xl">
+              <h3 className="type-section-lead mt-3 text-slate-200">
                 Reliable groundwater surveys, precision borewell drilling, and{' '}
                 <span className="text-white">
                   submersible pump solutions across Vadodara and Gujarat.
                 </span>
               </h3>
 
-              <p className="mt-6 text-base leading-relaxed text-slate-300 sm:text-lg">
+              <p className="type-body mt-5 text-slate-200">
                 Expert Borewell Contractors With{' '}
                 <span className="font-semibold text-white">18+ Years Experience</span>
               </p>
 
-              <p className="mt-4 text-base leading-relaxed text-slate-300">
+              <p className="type-body mt-4 text-slate-300">
                 With years of experience in the industry,{' '}
                 <span className="font-semibold text-white">Amidhara Borewell</span> has established
                 itself as a leading provider of borewell services. We combine technical expertise
                 with a commitment to quality and customer satisfaction.
               </p>
 
-              <p className="mt-4 text-base leading-relaxed text-slate-400">
+              <p className="type-body-sm mt-4 text-slate-300">
                 Our team of skilled professionals uses state-of-the-art equipment and follows
                 industry best practices to deliver reliable and efficient water solutions for both
                 residential and commercial clients.
@@ -341,7 +341,7 @@ export default function AboutSection() {
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-sky-400/15 text-sky-400">
                       <Check className="h-4 w-4 stroke-[2.5]" />
                     </span>
-                    <span className="text-sm font-medium text-slate-200 sm:text-[15px]">
+                    <span className="type-body-sm font-medium text-slate-200">
                       {item}
                     </span>
                   </motion.li>
@@ -353,10 +353,10 @@ export default function AboutSection() {
                 <div className="flex flex-wrap items-center gap-6 sm:gap-9">
                   {MILESTONES.map((m) => (
                     <div key={m.label}>
-                      <div className="font-mono text-2xl font-bold text-white sm:text-3xl">
+                      <div className="font-display text-2xl font-extrabold tracking-tight text-white tabular-nums sm:text-3xl">
                         {m.value}
                       </div>
-                      <div className="mt-1 text-xs font-medium text-slate-400 sm:text-sm">
+                      <div className="mt-1 text-xs font-medium text-slate-300 sm:text-sm">
                         {m.label}
                       </div>
                     </div>
@@ -365,7 +365,7 @@ export default function AboutSection() {
 
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-white transition hover:text-slate-300"
+                  className="type-btn inline-flex items-center gap-1.5 text-white transition hover:text-sky-400"
                 >
                   Speak With an Engineer
                   <ArrowUpRight className="h-4 w-4" />

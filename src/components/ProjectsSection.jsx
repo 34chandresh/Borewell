@@ -134,13 +134,13 @@ export default function ProjectsSection() {
           transition={{ duration: 0.6 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <p className="font-mono text-xs font-semibold tracking-[0.2em] text-zinc-400 uppercase">
+          <p className="type-eyebrow text-zinc-400">
             Our Portfolio
           </p>
-          <h2 className="font-display mt-2.5 text-3xl leading-[1.1] font-bold tracking-[-0.02em] text-sky-400 sm:text-4xl lg:text-[44px]">
+          <h2 className="type-section-h2 mt-2.5 text-sky-400">
             Work In Action
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-300 sm:text-base">
+          <p className="type-body mt-3 text-zinc-300">
             Explore our latest drilling projects, machinery, and successful water solutions across
             Vadodara.
           </p>
