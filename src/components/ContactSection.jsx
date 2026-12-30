@@ -7,7 +7,7 @@ const INITIAL_FORM = {
   name: '',
   phone: '',
   location: '',
-  service: 'Borewell Drilling',
+  service: 'New Borewell Drilling',
   message: '',
 }
 
@@ -42,11 +42,11 @@ export default function ContactSection() {
               Contact Us
             </h2>
             <p className="font-display mt-3 text-xl leading-snug font-semibold tracking-tight text-zinc-200 sm:text-2xl">
-              Book a Site Survey or Drilling Quote
+              24/7 Support in Vadodara &amp; Gujarat
             </p>
             <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Share your site location and target requirement. Our hydrogeology desk responds within
-              2 hours with rig availability and transparent per-foot estimates.
+              Ready to start your drilling project? Contact Amidhara Borewell in Tarsali, Vadodara
+              for a free consultation, site inspection, water testing quote, or emergency pump repair.
             </p>
 
             <div className="mt-8 space-y-4">
@@ -90,7 +90,7 @@ export default function ContactSection() {
                   <Clock className="h-4 w-4 text-sky-400" />
                   <div className="font-mono mt-2 text-[11px] text-zinc-500 uppercase">Hours</div>
                   <div className="mt-0.5 text-xs font-medium text-zinc-200">
-                    6 AM – 9 PM · 24/7 Rig Support
+                    Mon – Sun · 24/7 Emergency Support
                   </div>
                 </div>
               </div>
@@ -149,7 +149,7 @@ export default function ContactSection() {
                         required
                         value={form.name}
                         onChange={handleChange}
-                        placeholder="e.g. Rajesh Deshmukh"
+                        placeholder="e.g. Mayur Patel"
                         className="mt-2 w-full rounded-xl border border-zinc-800 bg-[#070a10] px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition focus:border-white"
                       />
                     </div>
@@ -164,7 +164,7 @@ export default function ContactSection() {
                         required
                         value={form.phone}
                         onChange={handleChange}
-                        placeholder="+91 98XXX XXXXX"
+                        placeholder="+91 91066 04895"
                         className="mt-2 w-full rounded-xl border border-zinc-800 bg-[#070a10] px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition focus:border-white"
                       />
                     </div>
@@ -181,7 +181,7 @@ export default function ContactSection() {
                         type="text"
                         value={form.location}
                         onChange={handleChange}
-                        placeholder="e.g. Chakan, Pune"
+                        placeholder="e.g. Tarsali, Vadodara"
                         className="mt-2 w-full rounded-xl border border-zinc-800 bg-[#070a10] px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition focus:border-white"
                       />
                     </div>
@@ -196,10 +196,10 @@ export default function ContactSection() {
                         onChange={handleChange}
                         className="mt-2 w-full rounded-xl border border-zinc-800 bg-[#070a10] px-4 py-3 text-sm text-white outline-none transition focus:border-white"
                       >
-                        <option>Borewell Drilling</option>
-                        <option>Water Surveys</option>
-                        <option>Pump Installation</option>
-                        <option>Maintenance &amp; Flushing</option>
+                        <option>New Borewell Drilling</option>
+                        <option>Borewell Installation &amp; Water Testing</option>
+                        <option>Submersible Pump Installation &amp; Repair</option>
+                        <option>Maintenance, Flushing &amp; Emergency</option>
                       </select>
                     </div>
                   </div>

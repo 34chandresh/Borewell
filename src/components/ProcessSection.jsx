@@ -9,25 +9,25 @@ gsap.registerPlugin(ScrollTrigger)
 const STEP_VISUALS = [
   {
     icon: Radar,
-    badge: 'VES Aquifer Scan',
+    badge: 'Groundwater Survey',
     accent: 'from-sky-400/25 via-cyan-400/10 to-transparent',
     ringColor: 'rgba(56, 189, 248, 0.38)',
   },
   {
     icon: Gauge,
-    badge: 'DTH Hydraulic Rig',
+    badge: 'Hydraulic DTH / Rotary',
     accent: 'from-sky-400/22 via-blue-500/10 to-transparent',
     ringColor: 'rgba(56, 189, 248, 0.34)',
   },
   {
     icon: Layers,
-    badge: 'uPVC / MS Casing',
+    badge: 'ISI PVC / HDPE Casing',
     accent: 'from-cyan-400/22 via-sky-500/10 to-transparent',
     ringColor: 'rgba(34, 211, 238, 0.34)',
   },
   {
     icon: Droplets,
-    badge: 'Yield Commissioning',
+    badge: 'Pump & Water Testing',
     accent: 'from-emerald-400/20 via-sky-400/10 to-transparent',
     ringColor: 'rgba(52, 211, 153, 0.32)',
   },
@@ -284,11 +284,11 @@ export default function ProcessSection() {
             Working Process
           </h2>
           <p className="font-display mt-2 text-lg leading-snug font-semibold tracking-tight text-zinc-200 sm:mt-2.5 sm:text-2xl">
-            Step-by-Step Execution from Survey to Water Flow
+            From Groundwater Survey to Reliable Water Flow
           </p>
           <p className="mt-2 text-xs leading-relaxed text-zinc-400 sm:mt-2.5 sm:text-base">
-            A disciplined 4-stage workflow designed to eliminate dry holes, guarantee verticality,
-            and commission reliable pumping systems.
+            Most borewell drilling and pump installation projects across Vadodara complete within
+            3–7 days through this 4-stage workflow.
           </p>
         </div>
 

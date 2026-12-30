@@ -12,6 +12,7 @@ import ProcessSection from './components/ProcessSection'
 import TestimonialsSection from './components/TestimonialsSection'
 import ContactSection from './components/ContactSection'
 import Footer from './components/Footer'
+import WhatsappButton from './components/WhatsappButton'
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true)
@@ -35,6 +36,7 @@ export default function App() {
           </main>
           <Footer />
         </div>
+        <WhatsappButton />
       </div>
     </MotionConfig>
   )

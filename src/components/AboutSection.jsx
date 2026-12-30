@@ -80,9 +80,9 @@ const ABOUT_HIGHLIGHTS = [
 ]
 
 const MILESTONES = [
-  { value: '25+', label: 'Years Experience' },
-  { value: '4,800+', label: 'Borewells Drilled' },
-  { value: '98.4%', label: 'Water Strike Rate' },
+  { value: '18+', label: 'Years Experience' },
+  { value: '1,500+', label: 'Happy Customers' },
+  { value: '4.9★', label: 'Google Rating' },
 ]
 
 export default function AboutSection() {

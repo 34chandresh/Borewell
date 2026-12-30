@@ -12,58 +12,58 @@ import WhyChooseCard from './WhyChooseCard'
 
 const WHY_CHOOSE_CARDS = [
   {
-    id: 'experienced-team',
-    title: 'Experienced Team',
-    badge: '25+ Yrs',
+    id: 'experience',
+    title: '18+ Years Experience',
+    badge: '18+ Yrs',
     icon: Users,
     description:
-      'In-house hydrogeologists, master drillers, and pump technicians with decades of hands-on experience across granite, basalt, and coastal strata.',
+      'Experienced and certified borewell professionals serving 1,500+ residential, agricultural, and industrial clients across Vadodara and Gujarat.',
     highlight: 'Certified geological & drilling crew on every site',
   },
   {
-    id: 'advanced-equipment',
-    title: 'Advanced Drilling Equipment',
-    badge: 'High-CFM',
+    id: 'accurate-survey',
+    title: 'Accurate Water Survey',
+    badge: 'Survey',
     icon: Drill,
     description:
-      'Computerized twin-compressor DTH and rotary hydraulic rigs built for straight, laser-aligned boreholes reaching depths up to 1,500 ft.',
-    highlight: '1,200 CFM / 350 PSI modern rig fleet',
+      'Geological and geophysical resistivity groundwater checks to pinpoint the strongest underground water source before drilling begins.',
+    highlight: 'Tractor-mounted DTH & rotary rigs up to 1,500 ft',
   },
   {
-    id: 'quality-service',
-    title: 'Quality Service',
-    badge: 'ISO 9001',
+    id: 'quality-casing',
+    title: 'Quality Casing & Pipes',
+    badge: 'ISI Grade',
     icon: ShieldCheck,
     description:
-      'Heavy-duty ISI MS and ribbed uPVC casing installation, thorough air-surge flushing, and documented yield testing for long borewell life.',
-    highlight: 'Zero-compromise casing & sanitary sealing',
+      'Heavy-duty ISI-grade PVC and HDPE casing pipes paired with high-pressure compressor flushing that protect your borewell for decades.',
+    highlight: 'Built for long-term water clarity & durability',
   },
   {
-    id: 'affordable-pricing',
-    title: 'Affordable Pricing',
+    id: 'transparent-pricing',
+    title: 'Transparent Per-Foot Pricing',
     badge: 'Fair Rates',
     icon: BadgeIndianRupee,
     description:
-      'Honest, itemized per-foot estimates shared upfront before rig mobilization—ensuring premium borewell engineering within your budget.',
-    highlight: '100% transparent billing with zero hidden fees',
+      'Clear upfront per-foot estimates with zero hidden costs for residential homes, farms, and industrial estates across Vadodara.',
+    highlight: 'Honest rates & free site estimate before work starts',
   },
   {
     id: 'fast-reliable',
-    title: 'Fast & Reliable Work',
-    badge: 'On-Time',
+    title: 'Fast Modern Drilling Rigs',
+    badge: '3–7 Days',
     icon: Zap,
     description:
-      'Rapid site dispatch and high-penetration hydraulic percussion rigs that complete residential and farm drilling in minimal turnaround time.',
-    highlight: 'Same-day mobilization & 24/7 dispatch support',
+      'High-capacity tractor-mounted hydraulic DTH and rotary rigs that fit narrow residential lanes and complete most installations in 3–7 days.',
+    highlight: '24/7 customer support & emergency breakdown service',
   },
   {
     id: 'customer-satisfaction',
     title: 'Customer Satisfaction',
-    badge: '98.4% Hit',
+    badge: '4.9★ Rated',
     icon: Award,
     description:
-      'Over 4,800 successful residential, agricultural, and industrial borewells backed by post-commissioning care and camera diagnostics.',
-    highlight: 'Dedicated after-service & maintenance desk',
+      'Backed by a 4.9★ Google rating and 100% water success commitment across Tarsali, Gotri, Manjalpur, Makarpura GIDC, and nearby Vadodara.',
+    highlight: '100% customer satisfaction guarantee & after-care',
   },
 ]
 
@@ -182,14 +182,15 @@ export default function WhyChooseUsSection() {
             </h2>
 
             <p className="font-display mt-3 text-xl leading-snug font-semibold tracking-tight text-zinc-200 sm:text-2xl">
-              Precision Engineering You Can{' '}
+              Why Choose{' '}
               <span className="bg-gradient-to-r from-white via-zinc-200 to-sky-400 bg-clip-text text-transparent">
-                Rely On
+                Amidhara Borewell
               </span>
             </p>
 
             <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Scroll to rotate through our six core pillars of borewell drilling excellence.
+              Accurate groundwater surveys, ISI-grade casing, and honest per-foot pricing across
+              Vadodara.
             </p>
           </motion.div>
 

@@ -1,345 +1,220 @@
-import { useEffect, useRef, useState } from 'react'
-import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
-import { ArrowDownToLine, ArrowRight, Droplets, MapPin, Wrench } from 'lucide-react'
-import { PROJECTS } from '../data/siteData'
-import { ProjectVisual } from './RigArtwork'
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { motion } from 'framer-motion'
+import { Play, X } from 'lucide-react'
 
-const CATEGORIES = ['All', 'Agriculture', 'Industrial', 'Residential']
-
-const COVERFLOW_PROJECTS = [
-  ...PROJECTS,
+const MEDIA_ITEMS = [
   {
-    id: 'solar-farm',
-    visualType: 'agri-estate',
-    title: 'Solar Drip Aquifer Array',
-    category: 'Agriculture',
-    location: 'Baramati, MH',
-    depth: '760 ft',
-    yield: '16,800 LPH',
-    rig: 'Twin-Compressor DTH',
-    summary:
-      'Geophysical fracture mapping paired with a 7.5 HP solar-submersible pump setup feeding 55 acres of high-efficiency orchard drip lines.',
+    id: 1,
+    type: 'photo',
+    src: '/images/work/gallery1.jpg',
+    alt: 'Amidhara Borewell tractor-mounted hydraulic drilling rig',
   },
   {
-    id: 'pharma-hub',
-    visualType: 'industrial-plant',
-    title: 'Pharma Plant Twin-Bore',
-    category: 'Industrial',
-    location: 'Pithampur SEZ, MP',
-    depth: '1,240 ft',
-    yield: '31,000 LPH',
-    rig: 'Heavy Rotary Rig',
-    summary:
-      'Deep 12-inch MS cased dual borewell manifold engineered for zero-downtime RO cooling towers with live SCADA flow monitoring.',
+    id: 2,
+    type: 'video',
+    thumbnail: '/images/work/galleryvideoscreenshot1.webp',
+    videoSrc: '/images/work/galleryvideo1.mp4',
+    alt: 'Live borewell drilling operation in Vadodara',
   },
   {
-    id: 'villa-enclave',
-    visualType: 'residential-towers',
-    title: 'Emerald Enclave Villas',
-    category: 'Residential',
-    location: 'Baner Hills, Pune',
-    depth: '790 ft',
-    yield: '15,400 LPH',
-    rig: 'Compact Urban DTH',
-    summary:
-      'Low-footprint granite borewell with sanitary bentonite grouting and silent VFD pressure-boosted stainless pumping station.',
+    id: 3,
+    type: 'photo',
+    src: '/images/work/gallery2.jpg',
+    alt: 'Submersible pump and column installation setup',
+  },
+  {
+    id: 4,
+    type: 'photo',
+    src: '/images/work/gallery3.jpg',
+    alt: 'Borewell casing and water recharge site work',
+  },
+  {
+    id: 5,
+    type: 'video',
+    thumbnail: '/images/work/galleryvideoscreenshot2.webp',
+    videoSrc: '/images/work/galleryvideo2.mp4',
+    alt: 'Hydraulic rig and air compressor setup on site',
+  },
+  {
+    id: 6,
+    type: 'photo',
+    src: '/images/work/gallery4.jpg',
+    alt: 'Deep borewell drilling inspection across Vadodara',
+  },
+  {
+    id: 7,
+    type: 'video',
+    thumbnail: '/images/work/galleryvideoscreenshot3.webp',
+    videoSrc: '/images/work/galleryvideo3.mp4',
+    alt: 'High-pressure air compressor flushing borewell',
+  },
+  {
+    id: 8,
+    type: 'photo',
+    src: '/images/work/gallery5.jpg',
+    alt: 'Residential and commercial borewell work in progress',
+  },
+  {
+    id: 9,
+    type: 'video',
+    thumbnail: '/images/work/galleryvideoscreenshot4.webp',
+    videoSrc: '/images/work/galleryvideo4.mp4',
+    alt: 'Clean water flow output after borewell commissioning',
   },
 ]
 
-const PROJECT_PHOTO_MAP = {
-  'agri-estate': '/images/projects/agri-estate.jpg',
-  'industrial-plant': '/images/projects/industrial-plant.jpg',
-  'residential-towers': '/images/projects/residential-towers.jpg',
-  'solar-farm': '/images/projects/solar-farm.jpg',
-  'pharma-hub': '/images/projects/pharma-hub.jpg',
-  'villa-enclave': '/images/projects/villa-enclave.jpg',
-}
-
-function ProjectHeaderMedia({ project }) {
-  const [imgFailed, setImgFailed] = useState(false)
-  const photoSrc = PROJECT_PHOTO_MAP[project.id]
-
-  if (photoSrc && !imgFailed) {
-    return (
-      <img
-        src={photoSrc}
-        alt={`${project.title} — ${project.location}`}
-        onError={() => setImgFailed(true)}
-        className="h-full w-full object-cover brightness-[0.9] contrast-[1.06]"
-      />
-    )
-  }
-
-  return <ProjectVisual type={project.visualType || project.id} />
-}
-
-function CoverflowCard({ project, index, total, scrollYProgress, activeIndex, isMobile }) {
-  const stepDeg = isMobile ? 40 : 34
-
-  const x = useTransform(scrollYProgress, (p) => {
-    const activeFloat = p * Math.max(1, total - 1)
-    const theta = (index - activeFloat) * stepDeg * (Math.PI / 180)
-    const radiusX = isMobile ? 185 : 460
-    return Math.sin(theta) * radiusX
-  })
-
-  const z = useTransform(scrollYProgress, (p) => {
-    const activeFloat = p * Math.max(1, total - 1)
-    const theta = (index - activeFloat) * stepDeg * (Math.PI / 180)
-    const depth = isMobile ? 140 : 340
-    return (Math.cos(theta) - 1) * depth
-  })
-
-  const rotateY = useTransform(scrollYProgress, (p) => {
-    const activeFloat = p * Math.max(1, total - 1)
-    return -(index - activeFloat) * (isMobile ? 32 : 30)
-  })
-
-  const scale = useTransform(scrollYProgress, (p) => {
-    const activeFloat = p * Math.max(1, total - 1)
-    const dist = Math.abs(index - activeFloat)
-    return Math.max(0.66, 1 - dist * 0.13)
-  })
-
-  const opacity = useTransform(scrollYProgress, (p) => {
-    const activeFloat = p * Math.max(1, total - 1)
-    const dist = Math.abs(index - activeFloat)
-    return Math.max(0, 1 - dist * 0.36)
-  })
-
-  const zIndex = useTransform(scrollYProgress, (p) => {
-    const activeFloat = p * Math.max(1, total - 1)
-    const dist = Math.abs(index - activeFloat)
-    return Math.round(40 - dist * 8)
-  })
-
-  const isFront = activeIndex === index
-
+function MarqueeCard({ item, onOpen }) {
   return (
-    <motion.article
-      style={{
-        x,
-        z,
-        rotateY,
-        scale,
-        opacity,
-        zIndex,
-        transformStyle: 'preserve-3d',
-      }}
-      className={`group absolute top-1 left-1/2 flex w-[min(86vw,308px)] -translate-x-1/2 flex-col overflow-hidden rounded-2xl border bg-[#0c1018] transition-colors duration-300 sm:top-2 sm:w-[385px] lg:w-[420px] ${
-        isFront
-          ? 'border-white/55 shadow-[0_28px_70px_-14px_rgba(255,255,255,0.14)]'
-          : 'border-zinc-800/90 shadow-2xl shadow-black/80'
-      }`}
+    <button
+      type="button"
+      onClick={() => onOpen(item)}
+      aria-label={item.type === 'video' ? `Play video: ${item.alt}` : `View photo: ${item.alt}`}
+      className="group relative aspect-[16/10] w-[260px] shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-zinc-800/80 bg-[#0c1018] shadow-lg shadow-black/60 transition-colors hover:border-sky-400/45 sm:w-[300px] lg:w-[330px]"
     >
-      {/* Visual Header with Smooth Hover Zoom */}
-      <div className="relative h-40 overflow-hidden border-b border-zinc-800/80 sm:h-48 lg:h-52">
-        <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-110">
-          <ProjectHeaderMedia project={project} />
-        </div>
+      <img
+        src={item.type === 'video' ? item.thumbnail : item.src}
+        alt={item.alt}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c1018] via-transparent to-transparent opacity-80" />
-
-        <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-md border border-zinc-700/80 bg-zinc-950/85 px-2.5 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-md">
-          <span className="text-zinc-500">0{index + 1}</span>
-          <span>·</span>
-          <span>{project.category}</span>
-        </div>
-
-        <div className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-md border border-sky-500/35 bg-sky-500/15 px-2.5 py-1 font-mono text-[11px] text-sky-300 backdrop-blur-md">
-          <Droplets className="h-3.5 w-3.5" />
-          {project.yield}
-        </div>
-      </div>
-
-      {/* Project Body */}
-      <div className="flex flex-1 flex-col justify-between p-4 sm:p-6">
-        <div>
-          <div className="flex items-center gap-1.5 font-mono text-xs text-zinc-400">
-            <MapPin className="h-3.5 w-3.5 text-white" />
-            <span>{project.location}</span>
+      {item.type === 'video' && (
+        <div className="absolute inset-0 flex items-center justify-center bg-slate-950/20 transition-colors group-hover:bg-slate-950/10">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-[#080d16]/85 text-sky-400 shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+            <Play className="ml-0.5 h-4 w-4 fill-current" />
           </div>
-
-          <h3 className="font-display mt-2 text-xl font-bold text-white transition-colors group-hover:text-zinc-200">
-            {project.title}
-          </h3>
-
-          <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
-            {project.summary}
-          </p>
         </div>
-
-        <div className="mt-5 flex items-center justify-between border-t border-zinc-800/80 pt-3.5 font-mono text-xs">
-          <span className="flex items-center gap-1.5 text-zinc-300">
-            <ArrowDownToLine className="h-3.5 w-3.5 text-sky-400" />
-            Depth: <strong className="text-white">{project.depth}</strong>
-          </span>
-          <span className="flex items-center gap-1.5 text-zinc-500">
-            <Wrench className="h-3 w-3 text-white" />
-            {project.rig}
-          </span>
-        </div>
-      </div>
-    </motion.article>
+      )}
+    </button>
   )
 }
 
 export default function ProjectsSection() {
-  const [activeFilter, setActiveFilter] = useState('All')
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [isMobile, setIsMobile] = useState(false)
-
-  const sectionRef = useRef(null)
-
-  const filteredProjects =
-    activeFilter === 'All'
-      ? COVERFLOW_PROJECTS
-      : COVERFLOW_PROJECTS.filter((project) => project.category === activeFilter)
+  const [activeLightbox, setActiveLightbox] = useState(null)
 
   useEffect(() => {
-    const onResize = () => setIsMobile(window.innerWidth < 768)
-    onResize()
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
+    if (!activeLightbox) return
 
-  useEffect(() => {
-    setActiveIndex(0)
-  }, [activeFilter])
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end end'],
-  })
-
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    if (filteredProjects.length <= 1) {
-      setActiveIndex(0)
-      return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveLightbox(null)
     }
-    const idx = Math.min(
-      filteredProjects.length - 1,
-      Math.max(0, Math.round(latest * (filteredProjects.length - 1)))
-    )
-    setActiveIndex(idx)
-  })
+    window.addEventListener('keydown', onKeyDown)
 
-  const isScrollable = filteredProjects.length > 1
-  const cylinderSweep = useTransform(scrollYProgress, [0, 1], [0, -140])
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [activeLightbox])
 
-  const scrollToProjectIndex = (idx) => {
-    const el = sectionRef.current
-    if (!el || !isScrollable) return
-    const sectionTop = el.getBoundingClientRect().top + window.scrollY
-    const scrollable = Math.max(1, el.offsetHeight - window.innerHeight)
-    const targetTop = sectionTop + (idx / Math.max(1, filteredProjects.length - 1)) * scrollable
-    window.scrollTo({ top: targetTop, behavior: 'smooth' })
-  }
+  const rowOneHalf = [...MEDIA_ITEMS.slice(0, 5), ...MEDIA_ITEMS.slice(0, 5)]
+  const rowTwoHalf = [...MEDIA_ITEMS.slice(5), ...MEDIA_ITEMS.slice(5)]
 
   return (
     <section
       id="projects"
-      ref={sectionRef}
-      style={{ height: isScrollable ? '260vh' : 'auto' }}
-      className="relative border-t border-zinc-900/80 bg-[#060a11]/45"
+      className="relative overflow-hidden border-t border-zinc-900/80 bg-[#060a11]/45 py-16 sm:py-24 lg:py-28"
     >
+      {/* Subtle Ambient Glow */}
       <div
-        className={
-          isScrollable
-            ? 'sticky top-0 flex min-h-screen flex-col justify-center overflow-hidden pt-16 pb-6 sm:pt-20 sm:pb-10'
-            : 'overflow-hidden py-16 sm:py-24 lg:py-28'
-        }
-      >
-        {/* Atmospheric Radial Lighting */}
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{ background: 'radial-gradient(closest-side, rgba(14,165,233,0.08), transparent)' }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto max-w-2xl text-center"
+        >
+          <p className="font-mono text-xs font-semibold tracking-[0.2em] text-zinc-400 uppercase">
+            Our Portfolio
+          </p>
+          <h2 className="font-display mt-2.5 text-3xl leading-[1.1] font-bold tracking-[-0.02em] text-sky-400 sm:text-4xl lg:text-[44px]">
+            Work In Action
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-300 sm:text-base">
+            Explore our latest drilling projects, machinery, and successful water solutions across
+            Vadodara.
+          </p>
+        </motion.div>
+      </div>
+
+      {/* Dual-Row Infinite Marquee Showcase */}
+      <div className="relative z-10 mt-10 w-full space-y-5 overflow-hidden py-4 sm:mt-12">
+        {/* Soft Left & Right Edge Fade Masks */}
         <div
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[440px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-          style={{ background: 'radial-gradient(closest-side, rgba(255,255,255,0.05), transparent)' }}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-20 w-10 bg-gradient-to-r from-[#060a11] to-transparent sm:w-24"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-10 bg-gradient-to-l from-[#060a11] to-transparent sm:w-24"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Section Header + Category Filters */}
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <h2 className="font-display text-3xl leading-[1.1] font-bold tracking-[-0.02em] text-sky-400 sm:text-4xl lg:text-[44px]">
-                Our Projects
-              </h2>
-              <p className="font-display mt-3 text-xl leading-snug font-semibold tracking-tight text-zinc-300 sm:text-2xl">
-                Completed Borewell Installations
-              </p>
-            </div>
+        {/* Row 1: Right to Left */}
+        <div className="work-marquee-track flex w-max flex-nowrap gap-5 animate-[marquee-left_56s_linear_infinite] hover:[animation-play-state:paused]">
+          {[...rowOneHalf, ...rowOneHalf].map((item, idx) => (
+            <MarqueeCard key={`row1-${item.id}-${idx}`} item={item} onOpen={setActiveLightbox} />
+          ))}
+        </div>
 
-            <div className="flex flex-wrap gap-1.5 sm:gap-2">
-              {CATEGORIES.map((category) => (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setActiveFilter(category)}
-                  className={`rounded-lg px-3 py-1.5 font-mono text-xs transition sm:px-4 sm:py-2 ${
-                    activeFilter === category
-                      ? 'bg-white font-semibold text-zinc-950'
-                      : 'border border-zinc-800 bg-zinc-900/70 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
-                  }`}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* 3D Cylinder / Curved Coverflow Scroll Stage */}
-          <div
-            style={{ perspective: 1400, transformStyle: 'preserve-3d' }}
-            className="relative mx-auto mt-6 h-[430px] w-full sm:mt-10 sm:h-[450px] lg:mt-12 lg:h-[465px]"
-          >
-            {/* True 3D Turntable Ring Beneath the Cylinder */}
-            <motion.div
-              style={{ rotateX: 74, rotateZ: cylinderSweep }}
-              className="pointer-events-none absolute -bottom-64 left-1/2 h-[600px] w-[600px] -translate-x-1/2 rounded-full border border-dashed border-white/25 bg-radial from-white/[0.06] to-transparent"
-            />
-
-            {filteredProjects.map((project, index) => (
-              <CoverflowCard
-                key={project.id}
-                project={project}
-                index={index}
-                total={filteredProjects.length}
-                scrollYProgress={scrollYProgress}
-                activeIndex={activeIndex}
-                isMobile={isMobile}
-              />
-            ))}
-          </div>
-
-          {/* Bottom Coverflow Index Pills & Quote CTA */}
-          <div className="relative z-20 mt-6 flex flex-col items-center justify-between gap-3 sm:mt-6 sm:flex-row sm:gap-4">
-            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-              {filteredProjects.map((proj, idx) => (
-                <button
-                  key={proj.id}
-                  type="button"
-                  onClick={() => scrollToProjectIndex(idx)}
-                  className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] transition-all duration-300 sm:px-3 ${
-                    activeIndex === idx
-                      ? 'border-white bg-white font-semibold text-zinc-950 shadow-sm shadow-white/25'
-                      : 'border-zinc-800 bg-zinc-900/80 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
-                  }`}
-                >
-                  <span>0{idx + 1}</span>
-                  <span className="hidden md:inline">{proj.category}</span>
-                </button>
-              ))}
-            </div>
-
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-white transition hover:text-zinc-300"
-            >
-              Start a Borewell Project
-              <ArrowRight className="h-3.5 w-3.5" />
-            </a>
-          </div>
+        {/* Row 2: Left to Right */}
+        <div className="work-marquee-track flex w-max flex-nowrap gap-5 animate-[marquee-right_50s_linear_infinite] hover:[animation-play-state:paused]">
+          {[...rowTwoHalf, ...rowTwoHalf].map((item, idx) => (
+            <MarqueeCard key={`row2-${item.id}-${idx}`} item={item} onOpen={setActiveLightbox} />
+          ))}
         </div>
       </div>
+
+      {/* Fullscreen Photo / Video Lightbox */}
+      {activeLightbox &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/95 p-3 backdrop-blur-sm sm:p-6"
+            onClick={() => setActiveLightbox(null)}
+          >
+            <div
+              className="relative flex max-h-[94vh] max-w-[94vw] flex-col items-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setActiveLightbox(null)}
+                aria-label="Close gallery preview"
+                className="absolute -top-3 -right-3 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-zinc-700 bg-zinc-900/95 text-white shadow-lg transition hover:bg-zinc-800"
+              >
+                <X className="h-5 w-5" />
+              </button>
+
+              {activeLightbox.type === 'video' ? (
+                <video
+                  controls
+                  autoPlay
+                  playsInline
+                  className="max-h-[84vh] max-w-[92vw] rounded-2xl bg-black object-contain shadow-2xl"
+                >
+                  <source src={activeLightbox.videoSrc} type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              ) : (
+                <img
+                  src={activeLightbox.src}
+                  alt={activeLightbox.alt}
+                  className="max-h-[84vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl"
+                />
+              )}
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   )
 }

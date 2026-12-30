@@ -247,12 +247,12 @@ export default function ServicesSection() {
               Our Services
             </h2>
             <p className="font-display mt-3 text-xl leading-snug font-semibold tracking-tight text-zinc-300 sm:text-2xl">
-              Complete End-to-End Borewell Solutions
+              Borewell Drilling &amp; Pump Installation in Vadodara
             </p>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-zinc-400">
-            Scroll through our four specialized engineering divisions — from subsurface water
-            surveys to deep rock drilling and pump commissioning.
+            Complete borewell drilling, pump installation, TDS water quality testing, flushing,
+            maintenance, and 24/7 emergency service across Vadodara, Gujarat.
           </p>
         </motion.div>
 

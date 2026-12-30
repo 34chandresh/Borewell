@@ -86,3 +86,27 @@
   background-size: 140% 140%, 140% 140%, 100% 100%;
   animation: liquid-drift 16s ease-in-out infinite;
 }
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-marquee-track {
+    animation: none !important;
+  }
+}
