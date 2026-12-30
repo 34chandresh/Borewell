@@ -3,6 +3,8 @@ import { Menu, X, PhoneCall, ArrowUpRight } from 'lucide-react'
 import { NAV_LINKS, COMPANY_INFO } from '../data/siteData'
 import { scrollToSection } from '../utils/scrollToSection'
 
+const MENU_LINKS = NAV_LINKS.filter((link) => link.href !== '#projects')
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -65,8 +67,8 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden items-center gap-5 lg:flex xl:gap-7">
-          {NAV_LINKS.map((link) => (
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8">
+          {MENU_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -118,7 +120,7 @@ export default function Navbar() {
           className="border-t border-zinc-800/80 bg-[#0a0d13]/98 shadow-2xl backdrop-blur-md lg:hidden"
         >
           <div className="space-y-1.5 px-4 pt-3 pb-5">
-            {NAV_LINKS.map((link) => (
+            {MENU_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}

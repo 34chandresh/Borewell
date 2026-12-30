@@ -156,12 +156,39 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-zinc-900 pt-8 text-xs text-zinc-400 sm:flex-row">
-          <p>
+          <p className="text-center sm:text-left">
             © {new Date().getFullYear()} {COMPANY_INFO.name}. All rights reserved.
           </p>
-          <p className="text-xs font-medium text-zinc-400">
+          <p className="text-center text-xs font-medium text-zinc-400 sm:text-right">
             {COMPANY_INFO.hours}
           </p>
+        </div>
+
+        {/* Powered By Link */}
+        <div className="mt-6 flex justify-center border-t border-zinc-900/60 pt-6">
+          <a
+            href="https://tejaskpaisoftware.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Powered by TEJASKP AI SOFTWARE"
+            className="group inline-flex min-h-[44px] max-w-full flex-wrap items-center justify-center gap-2.5 rounded-full border border-zinc-800/80 bg-[#0b101a]/80 px-4 py-2 text-center text-xs font-medium tracking-widest text-zinc-300 transition-all hover:border-sky-400/50 hover:text-white active:scale-[0.99] sm:text-sm"
+          >
+            <span className="text-zinc-400 transition-colors group-hover:text-zinc-200">
+              POWERED BY
+            </span>
+            <img
+              src="/images/tejaskp_logo.webp"
+              alt="TEJASKP AI SOFTWARE Logo"
+              width="28"
+              height="28"
+              loading="lazy"
+              decoding="async"
+              className="h-7 w-7 shrink-0 rounded-full border border-amber-500/60 object-cover shadow-md shadow-amber-950/40"
+            />
+            <span className="font-semibold tracking-wider text-sky-400 transition-colors group-hover:text-sky-300 group-hover:underline">
+              TEJASKP AI SOFTWARE
+            </span>
+          </a>
         </div>
       </div>
     </footer>
